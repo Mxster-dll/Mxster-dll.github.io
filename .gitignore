@@ -1,0 +1,10 @@
+/.git/
+/design/
+/logs/
+/content/
+/博客内容索引.md
+/荣誉.md
+/scripts/posts.json
+/scripts/_shot.js
+__pycache__/
+*.py[cod]

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-here="work/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>排云 · Mxster</title>
+<meta name="description" content="排云：面向民乐队的舞台编排与模拟软件，以俯视图安排乐器、站位与人员走动。">
+<meta name="theme-color" content="#181818">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/vsc/css/tokens/tokens.css">
+<link rel="stylesheet" href="../assets/vsc/css/tokens/colors.css">
+<link rel="stylesheet" href="../assets/vsc/codicon/codicon.css">
+<link rel="stylesheet" href="../assets/vsc/sub.css">
+</head>
+<body class="monaco-workbench vs-dark">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site"></header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="crumb" aria-label="位置">
+        <a href="../">首页</a><span class="sep">/</span>
+        <a href="./">项目</a><span class="sep">/</span><span>CloudStage</span>
+      </nav>
+      <h1>排云<em>CloudStage · In Progress · 2026-11-10 起</em></h1>
+      <p class="lede">演出之前，先把这个舞台在屏幕上摆一遍。按米计算，俯视图里排乐器、排站位，提前发现谁会撞到谁、谁会被挡在柱子后面。</p>
+      <div class="meta">
+        <span><b>Flutter</b></span>
+        <span>WINDOWS · ANDROID · WEB</span>
+        <span>开发中</span>
+        <span>面向民乐队</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="proj-hero" data-light data-radius="340" style="--accent:#b9a8ff">
+      <img src="../assets/img/cloudstage.png" alt="排云 主界面：俯视图的舞台，乐器按真实宽深摆放，带占地与重叠提示" width="1600" loading="lazy" decoding="async">
+    </div>
+
+    <div class="proj-grid" style="margin-top:clamp(36px,5vh,56px)">
+      <div class="prose" data-light data-radius="300">
+        <h2>为什么会有这个东西</h2>
+        <p>民乐队的编制不比交响乐小：古筝、琵琶、二胡、笛子、打击乐，每一件都有明确的占地和朝向，还要考虑立麦、谱架、椅子。彩排之前，这些都靠一张手画的草图或几张照片来商量。</p>
+        <p>草图的问题是，它不按比例。等到台上才发现古筝的尾巴正好挡在通道上，或者二胡那排的谱架挡住了后场的视线。排云就是想把这个阶段前移：在排练厅里就能把舞台摆一遍，按真实尺寸算，把重叠和越界先标出来。</p>
+
+        <h2>首版做什么</h2>
+        <p>一首曲目的静态编排。舞台按实际的宽、深（米）设置，明确后场与观众方向；每个物件有可编辑的宽深与旋转角度，占地重叠、超出舞台边界都会被提示——但提示不阻止保存，因为有意重叠是编排者自己的判断。</p>
+        <p>物件层面支持移动、旋转、命名、改尺寸与坐标、复制、删除，以及撤销重做；空白处拖框多选，Alt + 拖动平移画布，触屏保留双指缩放和平移。视图可以按 90° 顺时针旋转，0°/90°/180°/270° 一键复位，动画中所有文字保持水平正向，真实坐标不变。</p>
+
+        <h2>乐器与队员</h2>
+        <p>内置常用民乐器库，分弹拨、拉弦、吹管、打击四类；默认占地只是参考，可以按实物改。也支持导入 PNG / SVG 俯视图，填写名称与占地宽深，形成自己的乐器库，并单独导出分享。</p>
+        <p>队员名单可以按行、逗号、顿号、分号或制表符批量导入，预览人数并选择是否跳过重复姓名。导入后可以多选、全选搜索结果，一次给所选队员分配同一种乐器，成功后自动清空勾选；需要上台时重新勾选，再点「所选队员上台」。导入、批量分配、整批上台各可撤销一次。</p>
+        <p>还有一个细节：新添加古筝时，会在它朝向反方向的后侧自动配一张 0.4×0.4 米的凳子，中心对准从该端向内量筝长 1/4 的位置，后侧边缘间隔 0.1 米。这张凳子不显示文字标签，固定跟随古筝移动、旋转与改尺寸。这种绑定关系会随文件保存，也能读旧版本的文件。</p>
+
+        <h2>文件与协作</h2>
+        <p><code>.cloudstage</code> 编排文件携带所用素材，适合跨设备传递；<code>.cloudlibrary</code> 用来分享自定义乐器库。编辑时会尝试在本机保存一份恢复副本，启动始终是空白——检测到副本时才出现「恢复上次编排 / 继续空白编排」的提示，由人决定。</p>
+        <p>长期想做的是在线协作，像 Git 那样让人连到服务器上一起改。首版不做服务器连接，先用文件保存与分享把这套东西跑起来。</p>
+
+        <h2>暂不做的</h2>
+        <p>人员走动、上下场、换位与动态模拟。首版只处理静态编排——先把「摆对了」这件事做好，再谈「怎么走」。</p>
+      </div>
+
+      <aside class="facts">
+        <div><dt>状态</dt><dd>开发中</dd></div>
+        <div><dt>起始</dt><dd>2026-11-10</dd></div>
+        <div><dt>技术栈</dt><dd>Flutter</dd></div>
+        <div><dt>平台</dt><dd>Windows · Android · Web</dd></div>
+        <div><dt>首版范围</dt><dd>单曲静态编排</dd></div>
+        <div><dt>文件格式</dt><dd>.cloudstage</dd></div>
+        <div><dt>协作</dt><dd>首版不做</dd></div>
+        <div><dt>代码</dt><dd>暂未公开</dd></div>
+      </aside>
+    </div>
+
+    <div class="cards2">
+      <div class="feature">
+        <div class="k">01 / 尺度</div>
+        <h3>按米，不按感觉</h3>
+        <p>舞台宽深按实际尺寸设置，乐器占地可改。重叠与越界会提示，但不拦你——编排是人的判断。</p>
+      </div>
+      <div class="feature">
+        <div class="k">02 / 队员</div>
+        <h3>批量、可撤销</h3>
+        <p>文本导入名单，多选后整批分配乐器、整批上台。每一步各留一次撤销，改错了不用重来。</p>
+      </div>
+      <div class="feature">
+        <div class="k">03 / 传递</div>
+        <h3>文件带素材</h3>
+        <p>.cloudstage 把用到的自定义乐器图一起打包，别人打开不会缺图。自定义库单独导出为 .cloudlibrary。</p>
+      </div>
+      <div class="feature">
+        <div class="k">04 / 恢复</div>
+        <h3>崩溃也能捞回来</h3>
+        <p>编辑时自动保存恢复副本；下次启动若检测到，会问你要恢复还是重新开始，而不是悄悄替换。</p>
+      </div>
+    </div>
+
+    <div class="note-block">
+      <p><b>进度。</b>Flutter 多端工程已经建立，首版正在实现与验证。这个页面会随版本更新。</p>
+    </div>
+
+    <nav class="pager" aria-label="项目导航">
+      <a href="inchfield.html"><span class="k">← 上一个</span><span class="t">方寸 · InchField</span></a>
+      <a class="next" href="./"><span class="k">全部项目 →</span><span class="t">四个项目一览</span></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-foot"></footer>
+<script src="../assets/vsc/sub.js"></script>
+</body>
+</html>

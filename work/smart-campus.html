@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-here="work/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校园助手 · Mxster</title>
+<meta name="description" content="校园生活信息聚合客户端。Flutter，Android 与 Windows。">
+<meta name="theme-color" content="#181818">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/vsc/css/tokens/tokens.css">
+<link rel="stylesheet" href="../assets/vsc/css/tokens/colors.css">
+<link rel="stylesheet" href="../assets/vsc/codicon/codicon.css">
+<link rel="stylesheet" href="../assets/vsc/sub.css">
+</head>
+<body class="monaco-workbench vs-dark">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site"></header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="crumb" aria-label="位置">
+        <a href="../">首页</a><span class="sep">/</span>
+        <a href="./">项目</a><span class="sep">/</span><span>Smart Campus</span>
+      </nav>
+      <h1>校园助手<em>Smart Campus · V2.0.0 · 2026-09-19</em></h1>
+      <p class="lede">校园生活服务分散在多个入口里。这个客户端把它们收进同一处——不是在网页外面套一层浏览器，而是在现有数据源上把交互重写了一遍。</p>
+      <div class="meta">
+        <span><b>Flutter</b></span>
+        <span>ANDROID 8.0+ · WINDOWS</span>
+        <span>独立开发 · 非官方客户端</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="proj-hero" data-light data-radius="340" style="--accent:#7fe0c8">
+      <img src="../assets/img/smarter.png" alt="校园助手主界面：用电、网络、课程与志愿服务数据卡" width="1600" loading="lazy" decoding="async">
+    </div>
+
+    <div class="proj-grid" style="margin-top:clamp(36px,5vh,56px)">
+      <div class="prose" data-light data-radius="300">
+        <h2>不是套壳</h2>
+        <p>套壳是最省事的做法：开一个 WebView，加载官网，把边框做漂亮一点。但那没有解决任何问题——官方的导航依然难用，数据依然散在各处，手机上依然要横着滑。</p>
+        <p>所以我做的是：直接对接官方数据源，然后在上面重写全部交互。首页那四张卡就是结果——电费余额、校园网流量、课程加权分、志愿时长，四个原本要在不同页面里翻的东西，现在同屏可见。</p>
+
+        <h2>它管什么</h2>
+        <p>电费、校园网、课程与成绩、志愿时长、课表，以及这些数据的聚合视图。每一项都可以单独刷新，也可以一次性拉全。数据只在本地缓存，不上传到任何第三方服务器。</p>
+        <p>Windows 和 Android 用的是同一套 Flutter 代码，界面按平台分别适配：桌面端用更大的信息密度和键盘操作，移动端走单列堆叠。</p>
+
+        <h2>发布</h2>
+        <p>v2.0.0 于 2026-09-19 发布。Android 包是正式签名（RSA 4096，30 年有效期），可以覆盖升级并保留数据；Windows 包是 Inno Setup 安装包，免管理员权限安装，自动建桌面与开始菜单快捷方式。源码也随 Release 以 zip 形式附上，与 tag 一一对应。</p>
+
+        <h2>边界</h2>
+        <p><strong>这是独立开发的客户端。</strong>它不代表任何机构，也不保证数据服务接口变动后依然可用。账号与密码由用户自己填，只存在本机。如果接口改动，它可能无法继续工作。</p>
+      </div>
+
+      <aside class="facts">
+        <div><dt>状态</dt><dd>在维护</dd></div>
+        <div><dt>版本</dt><dd>v2.0.0</dd></div>
+        <div><dt>发布日期</dt><dd>2026-09-19</dd></div>
+        <div><dt>技术栈</dt><dd>Flutter</dd></div>
+        <div><dt>平台</dt><dd>Android · Windows</dd></div>
+        <div><dt>性质</dt><dd>非官方</dd></div>
+        <div><dt>来源</dt><dd>独立开发的校园服务客户端</dd></div>
+      </aside>
+    </div>
+
+    <div class="cards2">
+      <div class="feature">
+        <div class="k">01 / 聚合</div>
+        <h3>四张卡，一眼看完</h3>
+        <p>电费、网费、加权分、志愿时长。原来要跳四个地方，现在一块黑板上。每张卡有各自的刷新节流，不会把官方接口打穿。</p>
+      </div>
+      <div class="feature">
+        <div class="k">02 / 交互</div>
+        <h3>照官方数据，不照官方界面</h3>
+        <p>导航、层级、加载态全部重写。桌面端支持键盘操作，移动端按单手可达的范围排布。</p>
+      </div>
+      <div class="feature">
+        <div class="k">03 / 凭据</div>
+        <h3>只在本地</h3>
+        <p>登录信息存在本机，不发往除官方接口之外的任何地址。没有账号体系，没有云端同步。</p>
+      </div>
+      <div class="feature">
+        <div class="k">04 / 分发</div>
+        <h3>正式签名，可以覆盖升级</h3>
+        <p>Android 用 RSA 4096 正式签名，后续版本可以覆盖安装并保留数据。Windows 是免管理员的安装包。</p>
+      </div>
+    </div>
+
+    <div class="note-block">
+      <p><b>免责。</b>本项目为个人作品，不代表任何机构。使用前请自行确认符合相关服务条款。</p>
+    </div>
+
+    <nav class="pager" aria-label="项目导航">
+      <a href="./"><span class="k">← 全部项目</span><span class="t">四个项目一览</span></a>
+      <a class="next" href="kanon.html"><span class="k">下一个 →</span><span class="t">卡农 · Kanon</span></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-foot"></footer>
+<script src="../assets/vsc/sub.js"></script>
+</body>
+</html>

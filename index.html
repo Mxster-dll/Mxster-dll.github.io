@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mxster · 让想法跑起来</title>
+<meta name="description" content="Mxster 的个人站点：Flutter 应用、算法竞赛，与写下来的字。">
+<meta name="theme-color" content="#181818">
+<meta property="og:title" content="Mxster · 让想法跑起来">
+<meta property="og:description" content="Flutter 应用、算法竞赛，与写下来的字。">
+<link rel="icon" href="assets/favicon.svg">
+<script>
+document.documentElement.classList.add('js');
+try {
+  var t = localStorage.getItem('mxster-theme');
+  var l = t ? t === 'light' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+  if (l) { document.documentElement.classList.add('theme-light'); }
+} catch (e) {}
+</script>
+
+<!-- VS Code 1.133.0 主题变量（原样引用，只取变量层） -->
+<link rel="stylesheet" href="assets/vsc/css/tokens/tokens.css">
+<link rel="stylesheet" href="assets/vsc/css/tokens/colors.css">
+<link rel="stylesheet" href="assets/vsc/codicon/codicon.css">
+<link rel="stylesheet" href="assets/vsc/codicon/codicon-modifiers.css">
+<link rel="stylesheet" href="assets/vsc/site.css">
+</head>
+
+<!-- monaco-workbench / vs-dark 只是上表变量的宿主类，页面上没有任何工作台部件 -->
+<body class="monaco-workbench vs-dark">
+
+<canvas id="vsc-hero-canvas" aria-hidden="true"></canvas>
+<div class="bg-scrim" aria-hidden="true"></div>
+<div class="bg-wash" aria-hidden="true"></div>
+
+<header class="topbar" id="top">
+  <div class="topbar-inner">
+    <a class="brand" href="#home" aria-label="回到顶部">
+      <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+      <span class="brand-name">Mxster</span>
+      
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="#projects" data-spy="projects">项目</a>
+      <a href="#writing" data-spy="writing">文章</a>
+      <a href="#honors" data-spy="honors">荣誉</a>
+      <a href="#about" data-spy="about">关于</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="themeToggle" title="切换深色 / 浅色" aria-label="切换深色或浅色主题">
+        <span class="codicon codicon-color-mode" aria-hidden="true"></span>
+      </button>
+      <a class="icon-btn" href="https://github.com/Mxster-dll" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+        <span class="codicon codicon-github-inverted" aria-hidden="true"></span>
+      </a>
+    </div>
+  </div>
+  <div class="scroll-line" aria-hidden="true"><b id="scrollBar"></b></div>
+</header>
+
+<main>
+
+  <!-- ══════════════ 首屏 ══════════════ -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div class="hero-main">
+        <p class="eyebrow">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="mono">BUILDING</span>
+          <a class="eyebrow-link" href="work/cloudstage.html">排云 CloudStage</a>
+          <span class="eyebrow-sep" aria-hidden="true"></span>
+          <span class="mono dim">ICPC / CCPC</span>
+        </p>
+
+        <h1 class="hero-title" aria-label="让想法跑起来">
+          <span class="tline"><span class="split" data-split>让想法</span></span>
+          <span class="tline">
+            <span class="mark"><span class="mark-bg" aria-hidden="true"></span><span class="split" data-split>跑起来</span></span><span class="dot" aria-hidden="true">.</span>
+          </span>
+        </h1>
+
+        <p class="hero-code mono" id="heroCode" aria-label="const Mxster = () =&gt; &quot;make it run&quot;">const Mxster = () => "make it run";</p>
+
+        <p class="hero-lede">
+          在 Flutter 里搭应用，在算法竞赛里拆题，偶尔把想到的东西写下来。
+          <span class="dim">ICPC · Flutter · 开源</span>
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">
+            <span class="codicon codicon-folder-opened" aria-hidden="true"></span> 看项目
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Mxster-dll" target="_blank" rel="noopener">
+            <span class="codicon codicon-github-inverted" aria-hidden="true"></span> GitHub
+          </a>
+          <a class="btn lbl-link" href="#about">关于我 <span class="codicon codicon-arrow-right" aria-hidden="true"></span></a>
+        </div>
+
+        <dl class="hero-stats">
+          <div><dt>项目</dt><dd><span class="num" data-count="4">04</span></dd></div>
+          <div><dt>文章</dt><dd><span class="num" data-count="10">10</span></dd></div>
+          <div><dt>荣誉</dt><dd><span class="num" data-count="23">23</span></dd></div>
+        </dl>
+      </div>
+
+      <aside class="hero-side" aria-label="个人简介">
+        <div class="code-card">
+          <div class="card-bar">
+            <span class="card-file"><span class="codicon codicon-symbol-method" aria-hidden="true"></span> profile.ts</span>
+            <span class="card-tag mono">TypeScript</span>
+          </div>
+          <ol class="code" id="profileCode">
+            <li><span class="kw">interface</span> <span class="ty">Mxster</span> <span class="p">{</span></li>
+            <li>  name<span class="p">:</span> <span class="str">'Mxster'</span><span class="p">;</span></li>
+            <li>  handle<span class="p">:</span> <span class="str">'Mxster'</span><span class="p">;</span></li>
+            <li>  focus<span class="p">:</span> <span class="str">'ICPC / CCPC'</span><span class="p">;</span></li>
+            <li>  stack<span class="p">:</span> <span class="p">[</span><span class="str">'Flutter'</span><span class="p">,</span> <span class="str">'Dart'</span><span class="p">,</span> <span class="str">'C++'</span><span class="p">];</span></li>
+            <li>  builds<span class="p">:</span> <span class="p">[</span><span class="str">'Smart Campus'</span><span class="p">,</span> <span class="str">'InchField'</span><span class="p">,</span> <span class="str">'Kanon'</span><span class="p">];</span></li>
+            <li>  now<span class="p">:</span> <span class="str">'CloudStage'</span><span class="p">;</span></li>
+            <li>  motto<span class="p">:</span> <span class="str">'让想法跑起来'</span><span class="p">;</span></li>
+            <li><span class="p">}</span></li>
+            <li class="caret-line"><span class="caret" aria-hidden="true"></span></li>
+          </ol>
+        </div>
+
+        <div class="mini-notes">
+          <a class="mini-note" href="#projects">
+            <span class="mn-k mono">NOW</span>
+            <span class="mn-v">排云 · 舞台编排工具</span>
+            <span class="codicon codicon-arrow-right" aria-hidden="true"></span>
+          </a>
+          <a class="mini-note" href="honors/">
+            <span class="mn-k mono">LAST</span>
+            <span class="mn-v">传智杯 B 组 · 省内第 1</span>
+            <span class="codicon codicon-arrow-right" aria-hidden="true"></span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <a class="scroll-cue" href="#projects" aria-label="向下浏览">
+      <span class="mono">SCROLL</span>
+      <span class="cue-line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- ══════════════ 项目 ══════════════ -->
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no mono">01</span>
+        <h2>项目 <em>PROJECTS</em></h2>
+        <p class="sec-note">四个自己做的东西。<span class="dim">悬停看细节。</span></p>
+      </header>
+
+      <div class="pcards">
+        <article class="pcard" data-reveal style="--i:0">
+          <span class="pc-accent" aria-hidden="true"></span>
+          <div class="pc-head">
+            <span class="mono pc-key">smart-campus</span>
+            <span class="chip chip-green">在维护</span>
+          </div>
+          <a class="pc-shot" href="work/smart-campus.html" aria-label="打开 Smart Campus 项目页">
+            <img src="assets/img/smarter.png" alt="Smart Campus 界面截图：用电、网络、课程与志愿服务数据卡" loading="lazy" decoding="async" width="1721" height="1033">
+            <span class="pc-veil" aria-hidden="true"></span>
+            <span class="pc-go"><span class="codicon codicon-link-external" aria-hidden="true"></span> 打开</span>
+          </a>
+          <div class="pc-body">
+            <h3>校园助手 <em class="mono">Smart Campus</em></h3>
+            <p>一款校园生活信息聚合客户端。不是套壳——在现有数据服务之上重做交互，把用电、网络、课程与志愿服务信息收进同一块黑板。</p>
+            <ul class="tags"><li>FLUTTER</li><li>ANDROID</li><li>WINDOWS</li><li class="tag-dim">V2.0</li></ul>
+          </div>
+        </article>
+
+        <article class="pcard" data-reveal style="--i:1">
+          <span class="pc-accent" aria-hidden="true"></span>
+          <div class="pc-head">
+            <span class="mono pc-key">inchfield</span>
+            <span class="chip chip-blue">本地构建</span>
+          </div>
+          <a class="pc-shot" href="work/inchfield.html" aria-label="打开 方寸 项目页">
+            <img src="assets/img/inchfield.png" alt="方寸 界面截图：一个命令面板，输入即时给出结果" loading="lazy" decoding="async" width="1080" height="723">
+            <span class="pc-veil" aria-hidden="true"></span>
+            <span class="pc-go"><span class="codicon codicon-link-external" aria-hidden="true"></span> 打开</span>
+          </a>
+          <div class="pc-body">
+            <h3>方寸 <em class="mono">InchField</em></h3>
+            <p>Windows 命令面板。一个输入框，边打边出结果，回车就复制：进制转换、颜色、哈希、编码、时间戳，一次给全。万象的 Flutter 重写。</p>
+            <ul class="tags"><li>FLUTTER</li><li>WINDOWS</li><li class="tag-dim">LOCAL</li></ul>
+          </div>
+        </article>
+
+        <article class="pcard" data-reveal style="--i:2">
+          <span class="pc-accent" aria-hidden="true"></span>
+          <div class="pc-head">
+            <span class="mono pc-key">kanon</span>
+            <span class="chip chip-green">在维护</span>
+          </div>
+          <a class="pc-shot" href="work/kanon.html" aria-label="打开 卡农 项目页">
+            <img src="assets/img/kanon.png" alt="卡农 界面截图：同一个问题被同时发给多个模型并排作答" loading="lazy" decoding="async" width="1680" height="1152">
+            <span class="pc-veil" aria-hidden="true"></span>
+            <span class="pc-go"><span class="codicon codicon-link-external" aria-hidden="true"></span> 打开</span>
+          </a>
+          <div class="pc-body">
+            <h3>卡农 <em class="mono">Kanon</em></h3>
+            <p>一个人的多模型工作台。同一个问题交给多个模型并排作答，从某一条回答继续追问——像卡农，一条旋律追着另一条走。</p>
+            <ul class="tags"><li>FLUTTER</li><li>MULTI-MODEL</li><li class="tag-dim">V1.0</li></ul>
+          </div>
+        </article>
+
+        <article class="pcard" data-reveal style="--i:3">
+          <span class="pc-accent" aria-hidden="true"></span>
+          <div class="pc-head">
+            <span class="mono pc-key">cloudstage</span>
+            <span class="chip chip-yellow">开发中</span>
+          </div>
+          <a class="pc-shot" href="work/cloudstage.html" aria-label="打开 排云 项目页">
+            <img src="assets/img/cloudstage.png" alt="排云 界面截图：民乐队舞台的俯视编排" loading="lazy" decoding="async" width="1440" height="1000">
+            <span class="pc-veil" aria-hidden="true"></span>
+            <span class="pc-go"><span class="codicon codicon-link-external" aria-hidden="true"></span> 打开</span>
+          </a>
+          <div class="pc-body">
+            <h3>排云 <em class="mono">CloudStage</em></h3>
+            <p>给民乐队用的舞台编排工具。俯视图里按米摆乐器、排站位，提前发现占地重叠——演出前，先把舞台推演一遍。</p>
+            <ul class="tags"><li>FLUTTER</li><li>DESKTOP</li><li>MOBILE</li><li>WEB</li></ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="sec-foot" data-reveal>
+        <a class="link-more" href="work/">全部项目页 <span class="codicon codicon-arrow-right" aria-hidden="true"></span></a>
+        <a class="link-more" href="https://github.com/Mxster-dll" target="_blank" rel="noopener">GitHub 仓库 <span class="codicon codicon-link-external" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 文章 ══════════════ -->
+  <section class="sec" id="writing">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no mono">02</span>
+        <h2>文章 <em>WRITING</em></h2>
+        <p class="sec-note">读书、议论、小说，和一点牢骚。</p>
+      </header>
+
+      <div class="wgrid">
+        <div class="wgroup" data-reveal>
+          <div class="wg-head">
+            <span class="mono">01 / 写在这里</span>
+            <span class="count-pill mono">07</span>
+          </div>
+          <div class="wrows">
+            <a class="wrow" href="writing/wo-yu-ditan.html">
+              <span class="wrow-no mono">01</span>
+              <span class="wrow-main">
+                <span class="wrow-title">《我与地坛》读后感</span>
+                <span class="wrow-note">原文批注「已读三遍」。</span>
+              </span>
+              <span class="wrow-tag">读书</span>
+              <span class="wrow-go codicon codicon-arrow-right" aria-hidden="true"></span>
+            </a>
+            <a class="wrow" href="writing/gu-du-de-qiu.html">
+              <span class="wrow-no mono">02</span>
+              <span class="wrow-main">
+                <span class="wrow-title">《故都的秋》读后感</span>
+                <span class="wrow-note">从郁达夫笔下的蝉，写到自己在南方听了十几年的蝉。</span>
+              </span>
+              <span class="wrow-tag">读书</span>
+              <span class="wrow-go codicon codicon-arrow-right" aria-hidden="true"></span>
+            </a>
+            <a class="wrow" href="writing/he-tang-yue-se.html">
+              <span class="wrow-no mono">03</span>
+              <span class="wrow-main">
+                <span class="wrow-title">《荷塘月色》读后感</span>
+                <span class="wrow-note">关于爱热闹、爱与冷静、爱与独处。</span>
+              </span>
+              <span class="wrow-tag">读书</span>
+              <span class="wrow-go codicon codicon-arrow-right" aria-hidden="true"></span>
+            </a>
+            <a class="wrow" href="writing/ji-xie-ming-yun.html">
+              <span class="wrow-no mono">04</span>
+              <span class="wrow-main">
+                <span class="wrow-title">机械命运，难解人生多问</span>
+                <span class="wrow-note">从机械论到西西弗斯。文末保留了原卷上的涂批。</span>
+              </span>
+              <span class="wrow-tag">议论</span>
+              <span class="wrow-go codicon codicon-arrow-right" aria-hidden="true"></span>
+            </a>
+            <a class="wrow" href="writing/mu-jie-wen.html">
+              <span class="wrow-no mono">05</span>
+              <span class="wrow-main">
+                <span class="wrow-title">墓碣文</span>
+                <span class="wrow-note">一篇梦的记叙。其中数处字迹在原稿上已难辨认。</span>
+              </span>
+              <span class="wrow-tag">小说</span>
+              <span class="wrow-go codicon codicon-arrow-right" aria-hidden="true"></span>
+            </a>
+            <a class="wrow" href="writing/liu-liang.html">
+              <span class="wrow-no mono">06</span>
+              <span class="wrow-main">
+                <span class="wrow-title">流量、流量、流量</span>
+                <span class="wrow-note">一次课堂演讲的稿子，保留了口播与板书的记号。</span>
+              </span>
+              <span class="wrow-tag">演讲</span>
+              <span class="wrow-go codicon codicon-arrow-right" aria-hidden="true"></span>
+            </a>
+            <a class="wrow" href="writing/qi-zhong-jian-dao.html">
+              <span class="wrow-no mono">07</span>
+              <span class="wrow-main">
+                <span class="wrow-title">期中退步检讨</span>
+                <span class="wrow-note">写于二〇二三年夏。文中加粗的是当时抄录的句子。</span>
+              </span>
+              <span class="wrow-tag">自陈</span>
+              <span class="wrow-go codicon codicon-arrow-right" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="wgroup" data-reveal>
+          <div class="wg-head">
+            <span class="mono">02 / 发在别处</span>
+            <span class="count-pill mono">03</span>
+          </div>
+          <div class="wrows">
+            <a class="wrow" href="https://www.zhihu.com/question/1961570381707056522/answer/1981776994187358920" target="_blank" rel="noopener">
+              <span class="wrow-no mono">08</span>
+              <span class="wrow-main">
+                <span class="wrow-title">如何优雅地由 sin²A + sin²B = sinC 推出 C 是直角？</span>
+                <span class="wrow-note">高中知识范围内的解法整理。</span>
+              </span>
+              <span class="wrow-tag">知乎</span>
+              <span class="wrow-go codicon codicon-link-external" aria-hidden="true"></span>
+            </a>
+            <div class="wrow wrow-soon">
+              <span class="wrow-no mono">09</span>
+              <span class="wrow-main">
+                <span class="wrow-title">e^(1/e) 的产生</span>
+                <span class="wrow-note">链接待补。</span>
+              </span>
+              <span class="wrow-tag">知乎</span>
+              <span class="wrow-go codicon codicon-clock" aria-hidden="true"></span>
+            </div>
+            <div class="wrow wrow-soon">
+              <span class="wrow-no mono">10</span>
+              <span class="wrow-main">
+                <span class="wrow-title">杨辉三角的仁慈，马尔可夫的挽留——马尔可夫链模型</span>
+                <span class="wrow-note">链接待补。</span>
+              </span>
+              <span class="wrow-tag">知乎</span>
+              <span class="wrow-go codicon codicon-clock" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <blockquote class="quote">
+            <p>有些字写下来，只是为了确认自己想过。</p>
+            <footer class="mono">— 本站</footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="sec-foot" data-reveal>
+        <a class="link-more" href="writing/">全部文章 <span class="codicon codicon-arrow-right" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 荣誉 ══════════════ -->
+  <section class="sec" id="honors">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no mono">03</span>
+        <h2>荣誉 <em>HONOURS</em></h2>
+        <p class="sec-note">竞赛、学业、校园表彰。</p>
+      </header>
+
+      <div class="hstats" data-reveal>
+        <div class="htile">
+          <span class="htile-num num" data-count="23">23</span>
+          <span class="htile-cap mono">项荣誉</span>
+        </div>
+        <div class="htile">
+          <span class="htile-num num" data-count="5">05</span>
+          <span class="htile-cap mono">ICPC / CCPC</span>
+        </div>
+        <div class="htile">
+          <span class="htile-num num" data-count="1">01</span>
+          <span class="htile-cap mono">全国总决赛一等奖</span>
+        </div>
+        <div class="htile htile-line">
+          <p>比赛是能立刻知道结果的那类事。<br>写代码不是。</p>
+        </div>
+      </div>
+
+      <div class="ribbons" data-reveal aria-label="竞赛荣誉">
+        <div class="ribbon">
+          <div class="ribbon-track">
+            <span class="honor"><b class="mono">2026</b>传智杯 B 组 · 江西赛区一等奖 <i>省内第 1</i></span>
+            <span class="honor"><b class="mono">2026</b>蓝桥杯 C/C++ B 组 · 全国总决赛一等奖</span>
+            <span class="honor"><b class="mono">2026</b>ICPC 亚洲区预赛（武汉）· 铜奖</span>
+            <span class="honor"><b class="mono">2026</b>ICPC 中国沈阳全国邀请赛 · 团队银奖</span>
+            <span class="honor"><b class="mono">2026</b>ICPC 中国陕西全国邀请赛（西安）· 铜奖</span>
+            <span class="honor"><b class="mono">2026</b>CCPC 全国邀请赛（秦皇岛）· 团队银奖</span>
+            <span class="honor"><b class="mono">2026</b>中国—东盟国际大学生程序设计大赛（桂林）· 团队银奖</span>
+            <span class="honor"><b class="mono">2026</b>团体程序设计天梯赛 · 全国总决赛团队二等奖</span>
+            <span class="honor"><b class="mono">2026</b>中国机器人及人工智能大赛江西赛区 · 团队三等奖</span>
+            <span class="honor"><b class="mono">2026</b>百度之星程序设计大赛 · 初赛银奖</span>
+            <span class="honor"><b class="mono">2026</b>牛客寒假算法集训营 · 二等奖</span>
+            <span class="honor"><b class="mono">2026</b>牛客暑期多校训练营 · 三等奖</span>
+            <span class="honor"><b class="mono">2025</b>东华理工大学程序设计竞赛（ECPC）· 铜奖</span>
+            <span class="honor"><b class="mono">2025</b>校程序设计竞赛协会新生选拔赛 · 一等奖</span>
+            <span class="honor"><b class="mono">2025</b>全国高校秋季「听力随身练」大赛 · 一等奖</span>
+          </div>
+        </div>
+        <div class="ribbon ribbon-rev">
+          <div class="ribbon-track">
+            <span class="honor"><b class="mono">25–26</b>「东亿」奖学金</span>
+            <span class="honor"><b class="mono">25–26</b>「余来文」奖学金（竞赛）</span>
+            <span class="honor"><b class="mono">25–26</b>优秀学生、学业之星</span>
+            <span class="honor"><b class="mono">25–26</b>优秀团学工作者</span>
+            <span class="honor"><b class="mono">25–26</b>程序设计竞赛协会优秀成员</span>
+            <span class="honor"><b class="mono">2026</b>文艺活动 · 优秀个人</span>
+            <span class="honor"><b class="mono">2025</b>迎新活动 · 优秀演职人员</span>
+            <span class="honor"><b class="mono">2025</b>文艺活动 · 优秀演员</span>
+            <span class="honor"><b class="mono">2025</b>合唱比赛 · 集体三等奖</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-foot" data-reveal>
+        <a class="link-more" href="honors/">完整荣誉清单 <span class="codicon codicon-arrow-right" aria-hidden="true"></span></a>
+        <span class="foot-note mono">15 COMPETITIONS · 3 ACADEMIC · 5 ACTIVITIES</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 关于 ══════════════ -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no mono">04</span>
+        <h2>关于 <em>ABOUT</em></h2>
+        <p class="sec-note">这个站点本身，也是第 05 个项目。</p>
+      </header>
+
+      <div class="about-grid">
+        <div class="about-main" data-reveal>
+          <h3>没有框架，没有构建步骤，<br>没有后端。</h3>
+          <p>
+            页面是静态 HTML；背景动效取自 VS Code 官网首页，界面沿用 VS Code 1.133 的尺寸与主题色。
+            光、ASCII 和渐变全部在 GPU 上算，不滚动就不动。
+          </p>
+          <p>
+            校园助手是独立开发的客户端；卡农、方寸、排云由我自己维护，版本号写在各自仓库里。
+            站内文字与代码都是自己写的，图片是自己项目的截图。
+          </p>
+
+          <div class="about-links">
+            <a class="btn btn-primary" href="https://github.com/Mxster-dll" target="_blank" rel="noopener">
+              <span class="codicon codicon-github-inverted" aria-hidden="true"></span> GitHub
+            </a>
+            <a class="btn btn-ghost" href="about/">关于这个站点</a>
+            <a class="btn btn-ghost" href="honors/">完整荣誉</a>
+          </div>
+        </div>
+
+        <div class="json-card" data-reveal aria-label="个人资料">
+          <div class="card-bar">
+            <span class="card-file"><span class="codicon codicon-json" aria-hidden="true"></span> about.json</span>
+            <span class="card-tag mono">JSON</span>
+          </div>
+<pre class="json"><code><span class="p">{</span>
+  <span class="k">"name"</span><span class="p">:</span> <span class="str">"Mxster"</span><span class="p">,</span>
+  <span class="k">"handle"</span><span class="p">:</span> <span class="str">"Mxster"</span><span class="p">,</span>
+  <span class="k">"stack"</span><span class="p">:</span> <span class="p">[</span><span class="str">"Flutter"</span><span class="p">,</span> <span class="str">"Dart"</span><span class="p">,</span> <span class="str">"C++"</span><span class="p">],</span>
+  <span class="k">"links"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"github"</span><span class="p">:</span> <span class="str">"github.com/Mxster-dll"</span>
+  <span class="p">},</span>
+  <span class="k">"status"</span><span class="p">:</span> <span class="str">"building CloudStage"</span>
+<span class="p">}</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-glyph" aria-hidden="true">&lt;/&gt;</span>
+    <span>写下去，比写得好更重要。</span>
+    <span class="foot-copy mono">© 2026 MXSTER</span>
+    <a class="foot-top mono" href="#top">TOP <span class="codicon codicon-arrow-up" aria-hidden="true"></span></a>
+  </div>
+</footer>
+
+<script src="assets/vsc/hero.js"></script>
+<script src="assets/vsc/site.js"></script>
+</body>
+</html>

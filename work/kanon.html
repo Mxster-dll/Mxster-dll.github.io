@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-here="work/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡农 · Mxster</title>
+<meta name="description" content="一个人的多模型工作台：同一个问题交给多个模型并排作答，再从某条回答继续追问。">
+<meta name="theme-color" content="#181818">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/vsc/css/tokens/tokens.css">
+<link rel="stylesheet" href="../assets/vsc/css/tokens/colors.css">
+<link rel="stylesheet" href="../assets/vsc/codicon/codicon.css">
+<link rel="stylesheet" href="../assets/vsc/sub.css">
+</head>
+<body class="monaco-workbench vs-dark">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site"></header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="crumb" aria-label="位置">
+        <a href="../">首页</a><span class="sep">/</span>
+        <a href="./">项目</a><span class="sep">/</span><span>Kanon</span>
+      </nav>
+      <h1>卡农<em>Kanon · V1.0.1 · 2026-11-10</em></h1>
+      <p class="lede">一个问题，同时问二十个模型。不看哪家说得最漂亮，看它们在哪一句上分了岔——然后挑一条，继续往下走。</p>
+      <div class="meta">
+        <span><b>Flutter · Fluent</b></span>
+        <span>WINDOWS · ANDROID</span>
+        <span>公开发布</span>
+        <span><a href="https://github.com/Mxster-dll/Kanon" target="_blank" rel="noopener" style="color:var(--warm)">GITHUB ↗</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="proj-hero" data-light data-radius="340" style="--accent:#ffb47a">
+      <img src="../assets/img/kanon.png" alt="卡农 主界面：一个问题被同时发给多个模型，左侧是各模型的用时列表，右侧是并排的回答卡片" width="1600" loading="lazy" decoding="async">
+    </div>
+
+    <div class="proj-grid" style="margin-top:clamp(36px,5vh,56px)">
+      <div class="prose" data-light data-radius="300">
+        <h2>为什么叫卡农</h2>
+        <p>卡农不是一首曲子，是一种写法：一条旋律先出来，另一条隔几拍跟上，追着它走，最后叠在一起。多模型问答就是这样——同一个问题，几条不同的声部同时展开，你在其中听出哪些是真正属于自己的。</p>
+        <p>所以界面是并排的：同一条提问下面是各个模型的回答卡片，每张卡标着模型名与耗时。谁的答案先到不重要，重要的是它们在哪一句上开始不同。</p>
+
+        <h2>能接什么</h2>
+        <p>DeepSeek、Kimi、GLM、MiniMax、硅基流动、Qwen（百炼）、豆包（火山方舟）、百度千帆、小米 MiMo，以及任何 OpenAI 兼容的端点——包括你自己的中转站或本地网关。用官方 API 不需要另装 Chat2API 或别的聊天客户端。</p>
+        <p>同一平台可以添加多个账号或多把 Key。默认目标由「各家最强模型」名单生成，也可以手动调整。</p>
+
+        <h2>字数限制与重试</h2>
+        <p>提问页的字数入口支持不限、固定字数和区间三种模式，可选标点是否计入，以及不达标时的重试次数。开启限制后，逐字相同的回答会合并展示——二十个模型常常会给出同一个字，那样就没必要铺二十张卡。</p>
+        <p>自动重试会额外发起模型请求，可能产生额外费用，这个开关默认是关的。</p>
+
+        <h2>凭据</h2>
+        <p><strong>账号与 API Key 以明文 JSON 存在系统应用数据目录</strong>（Windows 在应用数据目录，Android 在应用私有目录）。这是有意为之：本地客户端，方便迁移与备份。导出文件同样包含明文密钥，请按凭据文件保管，不要提交到代码仓库或分享。对话请求会把提示词和鉴权信息发给所选账号对应的上游；用中转站时，请确认那个地址由你信任的一方管理。</p>
+      </div>
+
+      <aside class="facts">
+        <div><dt>状态</dt><dd>在维护</dd></div>
+        <div><dt>版本</dt><dd>v1.0.1</dd></div>
+        <div><dt>发布日期</dt><dd>2026-11-10</dd></div>
+        <div><dt>技术栈</dt><dd>Flutter · Fluent</dd></div>
+        <div><dt>平台</dt><dd>Windows · Android</dd></div>
+        <div><dt>原生接口</dt><dd>官方 API 直连</dd></div>
+        <div><dt>代码</dt><dd><a href="https://github.com/Mxster-dll/Kanon" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
+        <div><dt>下载</dt><dd><a href="https://github.com/Mxster-dll/Kanon/releases/latest" target="_blank" rel="noopener">Releases ↗</a></dd></div>
+      </aside>
+    </div>
+
+    <div class="cards2">
+      <div class="feature">
+        <div class="k">01 / 并排</div>
+        <h3>同题多答</h3>
+        <p>一条问题同时发给多个目标，回答按卡片并排列出，标注模型与耗时。相同的回答自动合并，不占版面。</p>
+      </div>
+      <div class="feature">
+        <div class="k">02 / 续问</div>
+        <h3>从某一条往下走</h3>
+        <p>挑一张卡继续追问，对话停留在那条支线上。其余声部保留原样，不被打断。</p>
+      </div>
+      <div class="feature">
+        <div class="k">03 / 接入</div>
+        <h3>官方直连，也接中转</h3>
+        <p>十余家平台开箱可用；任何 OpenAI 兼容端点填 Base URL + Key 就能加进来。</p>
+      </div>
+      <div class="feature">
+        <div class="k">04 / 余额</div>
+        <h3>能查的都替你查了</h3>
+        <p>有官方余额接口的直接查；没有的，可以贴一条从浏览器复制的 cURL，或配置控制台地址与 Cookie。</p>
+      </div>
+    </div>
+
+    <div class="note-block">
+      <p><b>注意。</b>Windows 版安装器尚未做代码签名，系统可能提示「未知发布者」。Android 正式签名与 v1.0.0 一致，可覆盖升级并保留数据；若已装其他签名的版本，需先备份再卸载旧版。</p>
+    </div>
+
+    <nav class="pager" aria-label="项目导航">
+      <a href="smart-campus.html"><span class="k">← 上一个</span><span class="t">校园助手</span></a>
+      <a class="next" href="inchfield.html"><span class="k">下一个 →</span><span class="t">方寸 · InchField</span></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-foot"></footer>
+<script src="../assets/vsc/sub.js"></script>
+</body>
+</html>

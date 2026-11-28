@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-here="work/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方寸 · Mxster</title>
+<meta name="description" content="方寸是一个 Windows 命令面板：一个输入框，边打边出结果，回车就复制。">
+<meta name="theme-color" content="#181818">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/vsc/css/tokens/tokens.css">
+<link rel="stylesheet" href="../assets/vsc/css/tokens/colors.css">
+<link rel="stylesheet" href="../assets/vsc/codicon/codicon.css">
+<link rel="stylesheet" href="../assets/vsc/sub.css">
+</head>
+<body class="monaco-workbench vs-dark">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site"></header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="crumb" aria-label="位置">
+        <a href="../">首页</a><span class="sep">/</span>
+        <a href="./">项目</a><span class="sep">/</span><span>InchField</span>
+      </nav>
+      <h1>方寸<em>InchField · Local Build</em></h1>
+      <p class="lede">方寸之间，命令直达。输入什么就给什么：进制转换、颜色、哈希、编码、时间戳，一次全给。它是「万象」的 Flutter 重写版。</p>
+      <div class="meta">
+        <span><b>Flutter</b></span>
+        <span>WINDOWS ONLY</span>
+        <span>本地构建</span>
+        <span><a href="https://github.com/Mxster-dll" target="_blank" rel="noopener" style="color:var(--warm)">GITHUB ↗</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="proj-hero" data-light data-radius="340" style="--accent:#60cdff">
+      <img src="../assets/img/inchfield.png" alt="方寸 界面：输入 #60CDFF 后同时给出 RGB、HSB、Base64、URL 编码与时间戳等结果" width="1600" loading="lazy" decoding="async">
+    </div>
+
+    <div class="proj-grid" style="margin-top:clamp(36px,5vh,56px)">
+      <div class="prose" data-light data-radius="300">
+        <h2>一个输入框</h2>
+        <p>没有菜单，没有侧栏，没有导航。打开就是一行输入框。你打什么，它猜你想干什么，然后把所有可能的结果一次性列出来。回车执行主动作——绝大多数时候是复制。</p>
+        <p>键盘优先，鼠标只是补充：上下键在结果间移动，<code>Enter</code> 执行主动作，<code>Ctrl+Enter</code> 执行第二个动作，<code>Ctrl+1</code> 到 <code>Ctrl+9</code> 直接执行第 N 个，<code>Esc</code> 先清空再收起，<code>Alt+Space</code> 全局召唤。</p>
+
+        <h2>都认什么</h2>
+        <p><code>1234567</code> 给千分位、质因数分解与中文大写；<code>#60CDFF</code> 给 RGB 与 HSB；<code>md5 hello</code> 给哈希；任意字符串一次性给出凯撒、栅栏、摩斯、Base64、URL 编码与 UTF-8 字节；<code>ts 1767225600</code> 给日期、相对时间与 ISO 8601。</p>
+        <p>另外还有答案之书，以及 <code>ai</code> 前缀接的 AI 助手（DeepSeek，多轮对话，Enter 发送）。</p>
+
+        <h2>和万象比</h2>
+        <p>万象是 Java + JavaFX 写的，方寸是它的 Flutter 重写。重写时补上的主要是交互：万象只能用鼠标点，方寸有完整的键盘导航，且每条结果可以挂多个动作；万象必须先点到窗口才有焦点，方寸用 <code>RegisterHotKey</code> 做全局热键，注册失败会自动降级并在界面上告诉你实际生效的是哪个键。</p>
+        <p>窗口层面也补了不少：无边框 popup + DWM 圆角、<code>WS_EX_TOOLWINDOW</code> 不进任务栏、失焦自动收起、按结果条数算高度；还有托盘图标与使用历史（空输入时按上键回放上次的输入）。配置从程序目录挪到了 <code>%APPDATA%</code>，密钥由用户自填——万象把翻译密钥硬编码在仓库里，那不是一个好做法。</p>
+
+        <h2>字体</h2>
+        <p>英文用 Cascadia Code，中文用霞鹜文楷，靠逐字符回退实现：Cascadia Code 没有中日韩字形，汉字自动落到回退链里的文楷，所以同一行里中英文各自用对字体，不需要按语言切换。数据行（哈希、Base64、进制）用 Cascadia Mono——它是 Cascadia Code 的无连字版本，字符宽度一致，对得齐。</p>
+      </div>
+
+      <aside class="facts">
+        <div><dt>状态</dt><dd>本地构建</dd></div>
+        <div><dt>技术栈</dt><dd>Flutter</dd></div>
+        <div><dt>平台</dt><dd>Windows</dd></div>
+        <div><dt>前身</dt><dd>万象 · JavaFX</dd></div>
+        <div><dt>配置</dt><dd>%APPDATA%\Fangcun</dd></div>
+        <div><dt>分发</dt><dd>未公开发布</dd></div>
+        <div><dt>作者</dt><dd>Mxster</dd></div>
+      </aside>
+    </div>
+
+    <div class="cards2">
+      <div class="feature">
+        <div class="k">01 / 输入</div>
+        <h3>边打边出</h3>
+        <p>不用选模式。输入框自己判断这是数字、颜色、哈希还是文本，然后给出对应的全部结果。</p>
+      </div>
+      <div class="feature">
+        <div class="k">02 / 键盘</div>
+        <h3>手不离位</h3>
+        <p>结果导航、主动作、次动作、序号直选，全部键位可达。窗口失焦自动收起，全局热键召唤。</p>
+      </div>
+      <div class="feature">
+        <div class="k">03 / 排印</div>
+        <h3>中英文各用对的字</h3>
+        <p>Cascadia Code + 霞鹜文楷逐字符回退；数据行切到等宽的 Cascadia Mono，保证纵向对齐。</p>
+      </div>
+      <div class="feature">
+        <div class="k">04 / 历史</div>
+        <h3>记得你上次查了什么</h3>
+        <p>空输入时上键回放上次输入。常驻信息（时间、倒计时）降到队尾，不抢查询结果的位置。</p>
+      </div>
+    </div>
+
+    <div class="note-block">
+      <p><b>现状。</b>目前是本地构建，没有公开的安装包。如果你想要一份，可以到 GitHub 上找我。</p>
+    </div>
+
+    <nav class="pager" aria-label="项目导航">
+      <a href="kanon.html"><span class="k">← 上一个</span><span class="t">卡农 · Kanon</span></a>
+      <a class="next" href="cloudstage.html"><span class="k">下一个 →</span><span class="t">排云 · CloudStage</span></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-foot"></footer>
+<script src="../assets/vsc/sub.js"></script>
+</body>
+</html>

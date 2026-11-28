@@ -1,0 +1,310 @@
+/* ============================================================
+ * statusbar.css — 组件完整样式链（1.133.0 提取，逐字未改）
+ * 拼接顺序 = 基础样式(base) -> Modern UI 覆盖(style-override)
+ * 各段来源：
+ *   - base/statusbarpart.css  (src/vs/workbench/browser/parts/statusbar/media/statusbarpart.css)
+ *   - style-override/statusBar.css  (src/vs/workbench/contrib/styleOverrides/browser/media/statusBar.css)
+ * ============================================================ */
+
+/* ==================== 来源：base/statusbarpart.css ==================== */
+.monaco-workbench .part.statusbar {
+	box-sizing: border-box;
+	cursor: default;
+	width: 100%;
+	height: 22px;
+	font-size: 12px;
+	display: flex;
+	overflow: hidden;
+}
+
+.monaco-workbench.monaco-enable-motion .part.statusbar {
+	transition: background-color 0.15s ease-out;
+}
+
+.monaco-workbench.mac:not(.fullscreen) .part.statusbar:focus {
+	/* Rounded corners to make focus outline appear properly (unless fullscreen) */
+	border-bottom-right-radius: 10px;
+	border-bottom-left-radius: 10px;
+}
+.monaco-workbench.mac.macos-tahoe:not(.fullscreen) .part.statusbar:focus {
+	/* macOS Tahoe increased rounded corners size */
+	border-bottom-right-radius: 16px;
+	border-bottom-left-radius: 16px;
+}
+
+.monaco-workbench .part.statusbar:not(:focus).status-border-top::after {
+	/* Top border only visible unless focused to make room for focus outline */
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 5;
+	pointer-events: none;
+	background-color: var(--status-border-top-color);
+	width: 100%;
+	height: 1px;
+}
+
+.monaco-workbench .part.statusbar > .left-items,
+.monaco-workbench .part.statusbar > .right-items {
+	display: flex;
+}
+
+.monaco-workbench .part.statusbar > .right-items {
+	flex-wrap: wrap; /* overflow elements by wrapping */
+	flex-direction: row-reverse; /* let the elements to the left wrap first */
+}
+
+.monaco-workbench .part.statusbar > .left-items {
+	flex-grow: 1; /* left items push right items to the far right end */}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item {
+	display: inline-block;
+	line-height: 22px;
+	height: 100%;
+	vertical-align: top;
+	max-width: 40vw;
+	font-variant-numeric: tabular-nums;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.has-beak {
+	position: relative;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.has-beak > .status-bar-item-beak-container {
+	position: absolute;
+	left: calc(50% - 5px); /* centering relative to parent */
+	top: -5px;
+	width: 10px;
+	height: 5px;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.has-beak > .status-bar-item-beak-container:before {
+	content: '';
+	position: fixed;
+	border-bottom-width: 5px;
+	border-bottom-style: solid;
+	border-left: 5px solid transparent;
+	border-right: 5px solid transparent;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.left.first-visible-item {
+	padding-right: 0;
+	padding-left: 2px;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.right.last-visible-item {
+	padding-right: 2px;
+	padding-left: 0;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item > .statusbar-item-label {
+	cursor: pointer;
+	display: flex;
+	height: 100%;
+	margin-right: 3px;
+	margin-left: 3px;
+	padding: 0 5px;
+	white-space: pre; /* gives some degree of styling */
+	align-items: center;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	outline-width: 0px; /* do not render focus outline, we already have background */
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.compact-left > .statusbar-item-label {
+	margin-left: 0;
+	margin-right: 5px; /* +2px because padding is smaller and we want to preserve spacing between items */
+	padding: 0 3px;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.compact-right > .statusbar-item-label {
+	margin-left: 5px; /* +2px because padding is smaller and we want to preserve spacing between items */
+	margin-right: 0;
+	padding: 0 3px;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.compact-left.compact-right > .statusbar-item-label {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.left.first-visible-item > .statusbar-item-label,
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.right.last-visible-item > .statusbar-item-label,
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.has-background-color > .statusbar-item-label {
+	margin-left: 0; /* Reduce margin to let element attach to the corners */
+	margin-right: 0;
+	padding-left: 8px; /* But increase padding to preserve our usual spacing */
+	padding-right: 8px;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.compact-left.has-background-color > .statusbar-item-label {
+	padding-left: 3px;
+	padding-right: 10px;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.compact-right.has-background-color > .statusbar-item-label {
+	padding-left: 10px;
+	padding-right: 3px;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item > a:hover:not(.disabled) {
+	text-decoration: none;
+	color: var(--vscode-statusBarItem-hoverForeground);
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item > a.disabled {
+	cursor: default;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item span.codicon {
+	text-align: center;
+	color: inherit;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item a:active:not(.disabled) {
+	outline: 1px solid var(--vscode-contrastActiveBorder) !important;
+	outline-offset: -1px;
+}
+
+.monaco-workbench:not(.hc-light):not(.hc-black) .part.statusbar > .items-container > .statusbar-item a:active:not(.disabled) {
+	background-color: var(--vscode-statusBarItem-activeBackground) !important;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item a:hover:not(.disabled) {
+	outline: 1px dashed var(--vscode-contrastActiveBorder);
+	outline-offset: -1px;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item a:hover:not(.disabled) {
+	background-color: var(--vscode-statusBarItem-hoverBackground) !important;
+}
+
+/** Status bar entry item kinds */
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.warning-kind {
+	color: var(--vscode-statusBarItem-warningForeground);
+	background-color: var(--vscode-statusBarItem-warningBackground);
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.warning-kind a:hover:not(.disabled) {
+	color: var(--vscode-statusBarItem-warningHoverForeground);
+	background-color: var(--vscode-statusBarItem-warningHoverBackground) !important;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.error-kind {
+	color: var(--vscode-statusBarItem-errorForeground);
+	background-color: var(--vscode-statusBarItem-errorBackground);
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.error-kind a:hover:not(.disabled) {
+	color: var(--vscode-statusBarItem-errorHoverForeground);
+	background-color: var(--vscode-statusBarItem-errorHoverBackground) !important;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.prominent-kind {
+	color: var(--vscode-statusBarItem-prominentForeground);
+	background-color: var(--vscode-statusBarItem-prominentBackground);
+}
+
+/**
+ * Using :not(.compact-right):not(.compact-left) here to improve the visual appearance
+ * when a prominent item uses `compact: true` with other items. The presence of the
+ * !important directive for `background-color` otherwise blocks our special hover handling
+ * code here:
+ * https://github.com/microsoft/vscode/blob/c2037f152b2bb3119ce1d87f52987776540dd57f/src/vs/workbench/browser/parts/statusbar/statusbarPart.ts#L483-L505
+ *
+ * Note: this is currently only done for the prominent kind, but needs to be expanded if
+ * other kinds use compact feature.
+ */
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.prominent-kind:not(.compact-right):not(.compact-left) a:hover:not(.disabled) {
+	color: var(--vscode-statusBarItem-prominentHoverForeground);
+	background-color: var(--vscode-statusBarItem-prominentHoverBackground) !important;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.remote-kind {
+	color: var(--vscode-statusBarItem-remoteForeground);
+	background-color: var(--vscode-statusBarItem-remoteBackground);
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.remote-kind a:hover:not(.disabled) {
+	color: var(--vscode-statusBarItem-remoteHoverForeground);
+	background-color: var(--vscode-statusBarItem-remoteHoverBackground) !important;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.offline-kind {
+	color: var(--vscode-statusBarItem-offlineForeground);
+	background-color: var(--vscode-statusBarItem-offlineBackground);
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.offline-kind a:hover:not(.disabled) {
+	color: var(--vscode-statusBarItem-offlineHoverForeground);
+	background-color: var(--vscode-statusBarItem-offlineHoverBackground) !important;
+}
+
+/* ==================== 来源：style-override/statusBar.css ==================== */
+/*
+ * Round the status bar item backgrounds to a control-sized pill. The interactive
+ * hover/active background lives on the label (`a.statusbar-item-label`); custom
+ * and kind (warning/error) backgrounds live on the item container. Round both so
+ * whichever surface paints a background reads as rounded.
+ *
+ * Compact combo controls — a left/right pair that visually merges into a single
+ * control — are flagged with `.compact-left` / `.compact-right` (an item can be
+ * both, when it sits in the middle of a 3+ combo). Only the combo's outer corners
+ * are rounded so the pair reads as one pill: `.compact-left` joins its neighbor on
+ * the left (square left, round right), `.compact-right` joins on the right (square
+ * right, round left), and a middle item stays square on both sides.
+ */
+.style-override .part.statusbar > .items-container > .statusbar-item,
+.style-override .part.statusbar > .items-container > .statusbar-item > .statusbar-item-label {
+	border-radius: var(--vscode-cornerRadius-small);
+}
+
+.style-override .part.statusbar > .items-container > .statusbar-item.compact-left,
+.style-override .part.statusbar > .items-container > .statusbar-item.compact-left > .statusbar-item-label {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+
+.style-override .part.statusbar > .items-container > .statusbar-item.compact-right,
+.style-override .part.statusbar > .items-container > .statusbar-item.compact-right > .statusbar-item-label {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.style-override .part.statusbar > .left-items > .statusbar-item.visible-background-color-neighbor {
+	margin-left: var(--vscode-spacing-size40);
+}
+
+.style-override .part.statusbar > .right-items > .statusbar-item.visible-background-color-neighbor {
+	margin-right: var(--vscode-spacing-size40);
+}
+
+/*
+ * Compact combo controls — a left/right pair that merges into one pill — give
+ * the whole combo a single hover tint (painted inline on every sub-item's label
+ * by the part), which makes the directly hovered sub-item indistinguishable from
+ * its neighbors. The part also sets `statusBarItem.compactHoverBackground` inline
+ * on the hovered sub-item, but the base `a:hover` rule forces the label
+ * `background-color` with `!important`, so that brighter tint never shows.
+ *
+ * Stack the brighter tint via `background-image` instead: it paints on top of the
+ * `!important` `background-color`, so the hovered sub-item reads as a brighter,
+ * stacked surface over the combo's shared hover background. The default
+ * `compactHoverBackground` is translucent, so layering it over the existing hover
+ * tint doubles the alpha for a subtle lift; themes that customize the color get
+ * their own stacked tint.
+ */
+.style-override .part.statusbar > .items-container > .statusbar-item:is(.compact-left, .compact-right) > a.statusbar-item-label:hover:not(.disabled) {
+	background-image: linear-gradient(var(--vscode-statusBarItem-compactHoverBackground), var(--vscode-statusBarItem-compactHoverBackground));
+}
+
+.style-override .part.statusbar > .items-container > .statusbar-item.right.last-visible-item > .statusbar-item-label {
+	padding: 0 var(--vscode-spacing-size60);
+}
+
+.style-override .part.statusbar > .items-container > .statusbar-item.left.first-visible-item > .statusbar-item-label {
+	padding-right: var(--vscode-spacing-size40);
+}
+

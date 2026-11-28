@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-here="work/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目 · Mxster</title>
+<meta name="description" content="校园助手、卡农、方寸、排云。四个长期维护的作品。">
+<meta name="theme-color" content="#181818">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/vsc/css/tokens/tokens.css">
+<link rel="stylesheet" href="../assets/vsc/css/tokens/colors.css">
+<link rel="stylesheet" href="../assets/vsc/codicon/codicon.css">
+<link rel="stylesheet" href="../assets/vsc/sub.css">
+<style>
+.plates{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,26px);padding-bottom:clamp(60px,9vh,110px)}
+.plates > *{grid-column:span 6}
+@media(max-width:900px){.plates > *{grid-column:span 12}}
+.plate .lede{font-size:13.5px;color:var(--ink-2);margin:10px 0 0;line-height:1.9}
+.stack{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  margin-bottom:clamp(40px,6vh,66px);padding-bottom:clamp(26px,4vh,40px);border-bottom:1px solid var(--line);
+}
+.stack div b{display:block;font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:500;line-height:1;color:var(--ink)}
+.stack div span{display:block;margin-top:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--ink-3)}
+@media(max-width:680px){.stack{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body class="monaco-workbench vs-dark">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site"></header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="crumb" aria-label="位置">
+        <a href="../">首页</a><span class="sep">/</span><span>项目</span>
+      </nav>
+      <h1>自己做的四样东西<em>Selected Work · 04</em></h1>
+      <p class="lede">都是 Flutter。一个是校园工具，一个是多模型工作台，一个是命令面板，一个是舞台编排。每个点进去都有它为什么是这样。</p>
+
+      <div class="stack">
+        <div><b>04</b><span>ACTIVE</span></div>
+        <div><b>02</b><span>公开发布</span></div>
+        <div><b>03</b><span>平台</span></div>
+        <div><b>01</b><span>独自完成</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="plates">
+      <a class="plate" href="smart-campus.html" data-light data-accent="#7fe0c8" data-radius="300" style="--accent:#7fe0c8">
+        <div class="shot">
+          <img src="../assets/img/smarter.png" alt="校园助手界面截图" width="1600" height="1000" decoding="async">
+          <span class="veil"></span><span class="glassline"></span>
+        </div>
+        <div class="pbody">
+          <div class="prow"><span class="n">01</span><span class="state">V2.0 · 在维护</span></div>
+          <h3>校园助手 <em>Smart Campus</em></h3>
+          <p>一款校园生活信息聚合客户端。不是套壳——在现有数据服务之上重建交互、聚合信息。</p>
+          <ul class="tags"><li>FLUTTER</li><li>ANDROID · WINDOWS</li></ul>
+        </div>
+        <span class="open" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="plate" href="kanon.html" data-light data-accent="#ffb47a" data-radius="300" style="--accent:#ffb47a">
+        <div class="shot">
+          <img src="../assets/img/kanon.png" alt="卡农 界面截图" width="1600" height="1000" decoding="async">
+          <span class="veil"></span><span class="glassline"></span>
+        </div>
+        <div class="pbody">
+          <div class="prow"><span class="n">02</span><span class="state">V1.0.1 · 在维护</span></div>
+          <h3>卡农 <em>Kanon</em></h3>
+          <p>一个人的多模型工作台。同一个问题并排交给多个模型，再从某一条回答继续追问。</p>
+          <ul class="tags"><li>FLUTTER</li><li>MULTI-MODEL</li></ul>
+        </div>
+        <span class="open" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="plate" href="inchfield.html" data-light data-accent="#60cdff" data-radius="300" style="--accent:#60cdff">
+        <div class="shot">
+          <img src="../assets/img/inchfield.png" alt="方寸 界面截图" width="1600" height="1000" decoding="async">
+          <span class="veil"></span><span class="glassline"></span>
+        </div>
+        <div class="pbody">
+          <div class="prow"><span class="n">03</span><span class="state">LOCAL BUILD</span></div>
+          <h3>方寸 <em>InchField</em></h3>
+          <p>Windows 命令面板。一个输入框，边打边出结果，回车就复制。</p>
+          <ul class="tags"><li>FLUTTER</li><li>WINDOWS</li></ul>
+        </div>
+        <span class="open" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="plate" href="cloudstage.html" data-light data-accent="#b9a8ff" data-radius="300" style="--accent:#b9a8ff">
+        <div class="shot">
+          <img src="../assets/img/cloudstage.png" alt="排云 界面截图" width="1600" height="1000" decoding="async">
+          <span class="veil"></span><span class="glassline"></span>
+        </div>
+        <div class="pbody">
+          <div class="prow"><span class="n">04</span><span class="state">IN PROGRESS</span></div>
+          <h3>排云 <em>CloudStage</em></h3>
+          <p>给民乐队用的舞台编排工具。俯视图里按米摆乐器、排站位，提前发现占地重叠。</p>
+          <ul class="tags"><li>FLUTTER</li><li>WINDOWS · ANDROID · WEB</li></ul>
+        </div>
+        <span class="open" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot"></footer>
+<script src="../assets/vsc/sub.js"></script>
+</body>
+</html>

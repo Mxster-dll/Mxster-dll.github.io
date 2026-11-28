@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-here="about/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于 · Mxster</title>
+<meta name="description" content="关于这个站点、这套光学设计，以及怎么写出来的。">
+<meta name="theme-color" content="#181818">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/vsc/css/tokens/tokens.css">
+<link rel="stylesheet" href="../assets/vsc/css/tokens/colors.css">
+<link rel="stylesheet" href="../assets/vsc/codicon/codicon.css">
+<link rel="stylesheet" href="../assets/vsc/sub.css">
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(30px,5vw,70px);align-items:start;padding-bottom:clamp(60px,9vh,100px)}
+.about-main p{
+  margin:0 0 1.4em;font-family:var(--serif);font-size:clamp(16px,1.5vw,18px);
+  line-height:2.02;color:#cdc5b9;letter-spacing:.012em;
+}
+.about-main p strong{font-weight:500;color:#efe2cd}
+.about-main h2{
+  margin:2.4em 0 1em;font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:.12em;color:var(--ink);
+}
+.about-main h2:first-child{margin-top:0}
+.about-main h2::before{content:"";display:inline-block;width:16px;height:1px;margin:0 12px 4px 0;background:linear-gradient(90deg,transparent,var(--amber));vertical-align:middle}
+.about-main .qq{
+  margin:1.6em 0;padding:4px 0 4px 22px;border-left:1px solid rgba(255,217,164,.3);
+  font-style:italic;color:#b9b0a2;
+}
+.aside{position:sticky;top:110px;display:grid;gap:26px}
+.aside h3{margin:0 0 12px;font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.22em;color:var(--amber);opacity:.8}
+.spec{display:grid;border-top:1px solid var(--line)}
+.spec div{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.spec dt{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--ink-3)}
+.spec dd{margin:0;color:var(--ink-2);text-align:right;font-family:var(--mono);font-size:10px}
+@media(max-width:900px){
+  .about{grid-template-columns:1fr}
+  .aside{position:static}
+}
+</style>
+</head>
+<body class="monaco-workbench vs-dark">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site"></header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="crumb" aria-label="位置">
+        <a href="../">首页</a><span class="sep">/</span><span>关于</span>
+      </nav>
+      <h1>关于这个站点<em>About</em></h1>
+      <p class="lede">一个静态的个人站点。没有框架，没有构建步骤，没有后端；界面沿用 VS Code 的尺寸与主题色，背景是官网首页那套 ASCII 动效。</p>
+    </div>
+  </div>
+
+  <div class="wrap about">
+    <div class="about-main">
+      <h2>谁在写</h2>
+      <p>
+        网名 Mxster。主要做 Flutter：写了校园助手、卡农、方寸、排云这几个东西。
+        除此之外打算法竞赛——ICPC、CCPC、蓝桥杯，为此在机房待过不少个通宵。
+      </p>
+      <p>
+        也写字。读书笔记、议论、小说、演讲、检讨，都在 <a href="../writing/">文章</a> 里。
+        其中《墓碣文》是一篇梦，几处字迹在原稿上已经认不出来了，我照原样保留了「疑读」的标注。
+      </p>
+
+      <h2>为什么是这个样子</h2>
+      <p>
+        我用 VS Code 的时间比用任何其他软件都长。它的界面不漂亮，但每个像素都有理由：
+        4px 的间距阶梯、8px 的卡片圆角、只有一层、对比度极低的描边、蓝色只出现在焦点与交互上。
+        这种克制很适合当一个文字站点的底子——它不抢内容。
+      </p>
+      <p>
+        所以这里的每个数值都从 VS Code 1.133.0 的源码里取：<code>tokens.css</code> 是尺寸，
+        <code>colors.css</code> 是 Dark Modern 与 Light Modern 两套主题色，图标是 codicon。
+        页面上没有真的做一整套工作台——没有标题栏、活动栏、侧栏、标签页，
+        只留下它的语言：等宽的编号、mono 的小标签、状态色、列表悬停时整行铺一层蓝。
+      </p>
+
+      <h2>背景</h2>
+      <p>
+        背景动效来自 VS Code 官网首页：三团缓慢漂移的圆、高斯模糊、波形扰动，
+        最后整屏重建成 <strong>0 与 1 的字符点阵</strong>，圆内部再用更深一档的字符把形状描出来。
+        着色器与参数都取自原站，逐字保留；只去掉了原包里与动效无关的东西。
+      </p>
+      <p>
+        它全程跑在 GPU 上，页面不可见时暂停。往下滚动会盖上一层由浅到深的暗幕，
+        到正文区域时基本只剩纯色底——动效是开场，不是阅读时的干扰。
+      </p>
+
+      <h2>怎么做出来的</h2>
+      <p>
+        静态 HTML 与两个原生脚本，没有依赖。深浅两套主题直接消费提取出来的 <code>--vscode-*</code> 变量，
+        切换时不需要重载；背景会跟着换一套配色。
+      </p>
+      <p>
+        七篇文章由 Markdown 整理而来，保留原稿的加粗、代码与疑读标注；
+        发布版本不包含个人签名和地点信息。
+      </p>
+
+      <h2>其它</h2>
+      <p>
+        校园助手是独立开发的客户端。卡农、方寸、排云由我自己维护，版本号写在各自仓库里。
+        站内文字与代码都是自己写的，图片是自己项目的截图。
+      </p>
+      <p>
+        代码在 <a href="https://github.com/Mxster-dll" target="_blank" rel="noopener">GitHub</a>。
+      </p>
+    </div>
+
+    <aside class="aside">
+      <div>
+        <h3>SPEC</h3>
+        <dl class="spec">
+          <div><dt>UI</dt><dd>VSCODE 1.133</dd></div>
+          <div><dt>THEME</dt><dd>DARK / LIGHT</dd></div>
+          <div><dt>BG</dt><dd>WEBGL2</dd></div>
+          <div><dt>BUILD</dt><dd>NONE</dd></div>
+          <div><dt>DEPS</dt><dd>0</dd></div>
+          <div><dt>STATIC</dt><dd>YES</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>INDEX</h3>
+        <div class="link-list">
+          <a href="../work/"><b>项目</b><span>04</span></a>
+          <a href="../writing/"><b>文章</b><span>10</span></a>
+          <a href="../honors/"><b>荣誉</b><span>23</span></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot"></footer>
+<script src="../assets/vsc/sub.js"></script>
+</body>
+</html>

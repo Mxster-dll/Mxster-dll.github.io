@@ -1,0 +1,2332 @@
+/* ============================================================
+ * editor.css — 组件完整样式链（1.133.0 提取，逐字未改）
+ * 拼接顺序 = 基础样式(base) -> Modern UI 覆盖(style-override)
+ * 各段来源：
+ *   - base/editorgroupview.css  (src/vs/workbench/browser/parts/editor/media/editorgroupview.css)
+ *   - base/editortabscontrol.css  (src/vs/workbench/browser/parts/editor/media/editortabscontrol.css)
+ *   - base/singleeditortabscontrol.css  (src/vs/workbench/browser/parts/editor/media/singleeditortabscontrol.css)
+ *   - base/multieditortabscontrol.css  (src/vs/workbench/browser/parts/editor/media/multieditortabscontrol.css)
+ *   - base/editortitlecontrol.css  (src/vs/workbench/browser/parts/editor/media/editortitlecontrol.css)
+ *   - base/breadcrumbscontrol.css  (src/vs/workbench/browser/parts/editor/media/breadcrumbscontrol.css)
+ *   - base/editorplaceholder.css  (src/vs/workbench/browser/parts/editor/media/editorplaceholder.css)
+ *   - base/editorstatus.css  (src/vs/workbench/browser/parts/editor/media/editorstatus.css)
+ *   - style-override/tabs.css  (src/vs/workbench/contrib/styleOverrides/browser/media/tabs.css)
+ *   - style-override/editorBorder.css  (src/vs/workbench/contrib/styleOverrides/browser/media/editorBorder.css)
+ *   - style-override/fontRamp.css  (src/vs/workbench/contrib/styleOverrides/browser/media/fontRamp.css)
+ * ============================================================ */
+
+/* ==================== 来源：base/editorgroupview.css ==================== */
+/* Container */
+
+/* Editor depth shadows - the ::after pseudo-element draws inset shadows on each edge,
+ * creating the illusion that sidebar, panel, and auxiliarybar float above it. */
+.monaco-workbench.vs .part.editor {
+	position: relative;
+}
+
+.monaco-workbench.vs .part.editor::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 10;
+	box-shadow:
+		inset var(--vscode-shadow-depth-x),
+		inset calc(-1 * 5px) 0 10px -4px rgba(0, 0, 0, 0.04),
+		inset 0 calc(-1 * 5px) 10px -4px rgba(0, 0, 0, 0.05);
+}
+
+/* When sidebar is on the right, flip the stronger shadow to the right edge */
+.monaco-workbench.sidebar-right.vs .part.editor::after {
+	box-shadow:
+		inset 5px 0 10px -4px rgba(0, 0, 0, 0.04),
+		inset calc(-1 * 5px) 0 10px -4px rgba(0, 0, 0, 0.05),
+		inset 0 calc(-1 * 5px) 10px -4px rgba(0, 0, 0, 0.05);
+}
+
+/* Panel positions: strengthen the shadow on whichever edge faces the panel */
+.monaco-workbench.panel-position-left.vs .part.editor::after {
+	box-shadow:
+		inset var(--vscode-shadow-depth-x),
+		inset calc(-1 * 5px) 0 10px -4px rgba(0, 0, 0, 0.04);
+}
+
+.monaco-workbench.panel-position-right.vs .part.editor::after {
+	box-shadow:
+		inset 5px 0 10px -4px rgba(0, 0, 0, 0.04),
+		inset calc(-1 * 5px) 0 10px -4px rgba(0, 0, 0, 0.05);
+}
+
+.monaco-workbench.panel-position-top.vs .part.editor::after {
+	box-shadow:
+		inset var(--vscode-shadow-depth-x),
+		inset calc(-1 * 5px) 0 10px -4px rgba(0, 0, 0, 0.04),
+		inset 0 var(--vscode-shadow-depth-y);
+}
+
+/* Must appear after positional variants so source-order wins at equal specificity */
+.monaco-workbench.no-shadows.vs .part.editor::after {
+	box-shadow: none;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container {
+	height: 100%;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container.empty  {
+	opacity: 0.5; /* dimmed to indicate inactive state */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container.empty.active,
+.monaco-workbench .part.editor > .content .editor-group-container.empty.dragged-over {
+	opacity: 1; /* indicate active/dragged-over group through undimmed state */
+}
+
+.monaco-workbench .part.editor > .content:not(.empty) .editor-group-container.empty.active:focus {
+	outline-offset: -2px;
+	outline: 1px solid var(--vscode-editorGroup-focusedEmptyBorder);
+}
+
+.monaco-workbench .part.editor > .content.empty .editor-group-container.empty.active:focus {
+	outline: none; /* never show outline for empty group if it is the last */
+}
+
+/* Watermark & shortcuts */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper > .editor-group-watermark-toolbar-container {
+	position: absolute;
+	top: 0;
+	right: 0;
+	height: 35px;
+	display: flex;
+	align-items: center;
+	padding: 0 8px;
+	box-sizing: border-box;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper > .editor-group-watermark  {
+	display: flex;
+	height: 100%;
+	max-width: 272px;
+	margin: auto;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper > .editor-group-watermark > .watermark-container {
+	display: flex;
+	width: 100%;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 24px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container:not(.empty) > .editor-group-watermark-wrapper {
+	display: none;
+}
+
+.monaco-workbench .part.editor > .content:not(.empty) .editor-group-container.empty > .editor-group-watermark-wrapper > .editor-group-watermark,
+.monaco-workbench .part.editor > .content.auxiliary .editor-group-container.empty > .editor-group-watermark-wrapper > .editor-group-watermark {
+	max-width: 200px;
+	height: calc(100% - 70px);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .letterpress {
+	width: 100%;
+	max-height: 100%;
+	aspect-ratio: 1/1;
+	background-image: url('./letterpress-light.svg');
+	background-size: contain;
+	background-position-x: center;
+	background-repeat: no-repeat;
+	max-width: 256px;
+}
+
+.monaco-workbench.vs-dark .part.editor > .content .editor-group-container .editor-group-watermark .letterpress {
+	background-image: url('./letterpress-dark.svg');
+}
+
+.monaco-workbench.hc-light .part.editor > .content .editor-group-container .editor-group-watermark .letterpress {
+	background-image: url('./letterpress-hcLight.svg');
+}
+
+.monaco-workbench.hc-black .part.editor > .content .editor-group-container .editor-group-watermark .letterpress {
+	background-image: url('./letterpress-hcDark.svg');
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .shortcuts {
+	width: 100%;
+}
+
+.monaco-workbench .part.editor > .content:not(.empty) .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .shortcuts,
+.monaco-workbench .part.editor > .content.auxiliary .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .shortcuts,
+.monaco-workbench .part.editor > .content .editor-group-container.max-height-478px > .editor-group-watermark-wrapper .editor-group-watermark .shortcuts {
+	display: none;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .shortcuts > .watermark-box {
+	display: flex;
+	flex-direction: column;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .shortcuts dl {
+	display: flex;
+	justify-content: space-between;
+	margin: 4px 0;
+	cursor: default;
+	color: var(--vscode-descriptionForeground);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .shortcuts dl:first-of-type {
+	margin-top: 0;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .shortcuts dl:last-of-type {
+	margin-bottom: 0;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .shortcuts dt {
+	letter-spacing: 0.04em;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .shortcuts dd {
+	text-align: left;
+	margin-inline-start: 24px;
+}
+
+/* Title */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title {
+	position: relative;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title:not(.tabs) {
+	display: flex; /* when tabs are not shown, use flex layout */
+	flex-wrap: nowrap;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.title-border-bottom::after {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	z-index: 9;
+	pointer-events: none;
+	background-color: var(--title-border-bottom-color);
+	width: 100%;
+	height: 1px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container.empty > .title {
+	display: none;
+}
+
+/* Optional full-width header rendered in flow between the tab bar and the editor
+ * pane (used by the Agents window single-pane layout). Height is set inline. */
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-header {
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	overflow: hidden;
+}
+
+/* Menu-driven header content: leading (primary) + trailing (secondary) toolbars on a
+ * single row (each toolbar overflows into its own "…" menu when space is tight). */
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-header .editor-group-header-toolbars {
+	display: flex;
+	align-items: center;
+	align-content: center;
+	box-sizing: border-box;
+	width: 100%;
+	column-gap: var(--vscode-spacing-size80, 8px);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-header .editor-group-header-toolbars:has(> .editor-group-header-primary:not(.has-no-actions), > .editor-group-header-secondary:not(.has-no-actions)) {
+	padding: 2px var(--vscode-spacing-size80, 8px);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-header .editor-group-header-primary {
+	display: flex;
+	align-items: center;
+	overflow: hidden;
+	min-width: 0;
+	flex: 9999 1 auto;
+	gap: var(--vscode-spacing-size40, 4px);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-header .editor-group-header-secondary {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: flex-end;
+	overflow: hidden;
+	min-width: 0;
+	flex: 1 2 auto;
+	gap: var(--vscode-spacing-size40, 4px);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-header .editor-group-header-secondary > .monaco-toolbar,
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-header .editor-group-header-secondary > .monaco-toolbar > .monaco-action-bar,
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-header .editor-group-header-secondary > .monaco-toolbar > .monaco-action-bar > .actions-container,
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-header .editor-group-header-secondary > .monaco-toolbar > .monaco-action-bar > .actions-container > .action-item {
+	display: flex;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-header .editor-group-header-secondary > .monaco-toolbar > .monaco-action-bar > .actions-container {
+	justify-content: stretch;
+}
+
+/* Space the individual action items within each header toolbar (the picker,
+ * diff-stats, etc. sit in one action bar, so the container gap above does not
+ * reach them) — matches the inter-action spacing of the original header. Scoped
+ * to the toolbar's own action bar so it never affects nested custom widgets. */
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-header .editor-group-header-primary > .monaco-toolbar > .monaco-action-bar > .actions-container,
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-header .editor-group-header-secondary > .monaco-toolbar > .monaco-action-bar > .actions-container {
+	gap: var(--vscode-spacing-size40, 4px);
+}
+
+/* Toolbar */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-container-toolbar {
+	display: none;
+	height: 35px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container.empty.locked > .editor-group-container-toolbar,
+.monaco-workbench .part.editor > .content:not(.empty) .editor-group-container.empty > .editor-group-container-toolbar,
+.monaco-workbench .part.editor > .content.auxiliary .editor-group-container.empty > .editor-group-container-toolbar {
+	display: block; /* show toolbar when more than one editor group or always when auxiliary or locked */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-container-toolbar .actions-container {
+	justify-content: flex-end;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-container-toolbar .action-item {
+	margin-right: 4px;
+}
+
+/* Editor */
+
+.monaco-workbench .part.editor > .content .editor-group-container.empty > .editor-container {
+	display: none;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-container > .editor-instance {
+	height: 100%;
+}
+
+.monaco-workbench .part.editor > .content .grid-view-container {
+	width: 100%;
+	height: 100%;
+}
+
+/* ==================== 来源：base/editortabscontrol.css ==================== */
+/* Editor Label */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title {
+	cursor: pointer;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .title-label,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .tab-label {
+	white-space: nowrap !important;
+	flex: 1;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .title-label .label-name,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .tab-label .label-name {
+	white-space: nowrap;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .title-label a,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .tab-label a {
+	font-size: 13px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .monaco-icon-label::before,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .monaco-icon-label::before,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .title-label a,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .tab-label a,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .title-label h2,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .tab-label span {
+	cursor: pointer;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .monaco-icon-label {
+	&::before,
+	& > .monaco-icon-label-iconpath {
+		height: var(--editor-group-tab-height); /* tweak the icon size of the editor labels when icons are enabled */
+	}
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .monaco-icon-label::after,
+.monaco-workbench .part.editor > .content .editor-group-container > .title.tabs .monaco-icon-label::after {
+	margin-right: 0; /* by default the icon label has a padding right and this isn't wanted when not showing tabs and not showing breadcrumbs */
+}
+
+/* ==================== 来源：base/singleeditortabscontrol.css ==================== */
+/* Title Label */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .label-container {
+	height: var(--editor-group-tab-height);
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	overflow: hidden;
+	flex: auto;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .label-container > .title-label {
+	line-height: var(--editor-group-tab-height);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	position: relative;
+	padding-left: 20px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .label-container > .title-label > .monaco-icon-label-container {
+	flex: initial; /* helps to show decorations right next to the label and not at the end while still preserving text overflow ellipsis */
+}
+
+/* Breadcrumbs (inline next to single editor tab) */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .single-tab.title-label {
+	flex: none;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .breadcrumbs-control {
+	line-height: var(--editor-group-tab-height);
+	flex: 1 50%;
+	overflow: hidden;
+	margin-left: .45em;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .breadcrumbs-control.preview .monaco-breadcrumb-item {
+	font-style: italic;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .breadcrumbs-control .monaco-breadcrumb-item::before {
+	content: '/';
+	opacity: 1;
+	height: inherit;
+	width: inherit;
+	background-image: none;
+	font-size: 0.9em;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .breadcrumbs-control.backslash-path .monaco-breadcrumb-item::before {
+	content: '\\';
+	font-size: 0.9em;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .breadcrumbs-control .monaco-breadcrumb-item .outline-element-icon::before {
+	font-size: 0.9em;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .breadcrumbs-control .monaco-breadcrumb-item.root_folder::before,
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .breadcrumbs-control .monaco-breadcrumb-item.root_folder + .monaco-breadcrumb-item::before,
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .breadcrumbs-control.relative-path .monaco-breadcrumb-item:nth-child(2)::before,
+.monaco-workbench.windows .part.editor > .content .editor-group-container > .title.breadcrumbs .breadcrumbs-control .monaco-breadcrumb-item:nth-child(2)::before {
+	display: none; /* workspace folder, item following workspace folder, or relative path -> hide first seperator */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .breadcrumbs-control .monaco-breadcrumb-item.root_folder::after {
+	content: '\00a0•\00a0'; /* use dot separator for workspace folder */
+	font-size: 0.9em;
+	padding: 0;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .breadcrumbs-control .monaco-breadcrumb-item:last-child {
+	padding-right: 4px; /* does not have trailing separator*/
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .breadcrumbs-control .monaco-breadcrumb-item .codicon[class*='codicon-symbol-'] {
+	padding: 0 1px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .breadcrumbs-control .monaco-breadcrumb-item .codicon:last-child {
+	display: none; /* hides chevrons when no tabs visible */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .breadcrumbs-control .monaco-icon-label::before {
+	height: 18px;
+	padding-right: 2px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.breadcrumbs .breadcrumbs-control .monaco-icon-label .label-name {
+	font-size: 0.9em;
+}
+
+/* Editor Actions Toolbar (via title actions) */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .title-actions {
+	display: flex;
+	flex: initial;
+	opacity: 0.5;
+	padding-right: 8px;
+	height: var(--editor-group-tab-height);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .title-actions.hidden {
+	display: none;
+}
+
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .title-actions .action-item {
+	margin-right: 4px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title > .title-actions {
+	opacity: 1;
+}
+
+/* ==================== 来源：base/multieditortabscontrol.css ==================== */
+/*
+	################################### z-index explainer ###################################
+
+	Tabs have various levels of z-index depending on state, typically:
+	- scrollbar should be above all
+	- sticky (compact, shrink) tabs need to be above non-sticky tabs for scroll under effect
+	including non-sticky tabs-top borders, otherwise these borders would not scroll under
+	(https://github.com/microsoft/vscode/issues/111641)
+	- bottom-border needs to be above tabs bottom border to win but also support sticky tabs
+	(https://github.com/microsoft/vscode/issues/99084) <- this currently cannot be done and
+	is still broken. putting sticky-tabs above tabs bottom border would not render this
+	border at all for sticky tabs.
+
+	On top of that there is 3 borders with a z-index for a general border below or above tabs
+	- tabs bottom border
+	- editor title bottom border (when breadcrumbs are disabled, this border will appear
+	same as tabs bottom border)
+	- editor group border
+
+	Finally, we show a drop overlay that should always be on top of everything.
+
+	The following tabls shows the current stacking order:
+
+	[z-index] 	[kind]
+			12  drag and drop overlay
+			11 	scrollbar / tabs dnd border
+			10	active-tab border-bottom
+			9	tabs, title border bottom
+			8	sticky-tab
+			6  	active/dirty-tab border top
+			5   editor group border / editor group header border
+			0   tab
+
+	##########################################################################################
+*/
+
+/* Tabs and Actions Container */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .tabs-and-actions-container {
+	display: flex;
+	position: relative; /* position tabs border bottom or editor actions (when tabs wrap) relative to this container */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .tabs-and-actions-container.empty {
+	display: none;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .tabs-and-actions-container.tabs-border-bottom::after {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	z-index: 9;
+	pointer-events: none;
+	background-color: var(--tabs-border-bottom-color);
+	width: 100%;
+	height: 1px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .tabs-and-actions-container > .monaco-scrollable-element {
+	flex: 1;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .tabs-and-actions-container > .monaco-scrollable-element .scrollbar {
+	z-index: 11;
+	cursor: default;
+}
+
+/* Tabs Container */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container {
+	display: flex;
+	height: var(--editor-group-tab-height);
+	scrollbar-width: none; /* Firefox: hide scrollbar */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container.scroll {
+	overflow: scroll !important;
+}
+
+/* Add tab control */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tabs-bar-add-tab {
+	display: flex;
+	align-items: center;
+	flex: 0 0 auto;
+	height: var(--editor-group-tab-height);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tabs-bar-add-tab.hidden {
+	display: none;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tabs-bar-add-tab .action-label {
+	margin: 0 4px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .tabs-and-actions-container.wrapping .tabs-container {
+
+	/* Enable wrapping via flex layout and dynamic height */
+	height: auto;
+	flex-wrap: wrap;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container::-webkit-scrollbar {
+	display: none; /* Chrome + Safari: hide scrollbar */
+}
+
+/* Tab */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab {
+	position: relative;
+	display: flex;
+	white-space: nowrap;
+	cursor: pointer;
+	height: var(--editor-group-tab-height);
+	box-sizing: border-box;
+	padding-left: 10px;
+	outline-offset: -2px;
+}
+
+/* Tab Background Color in/active group/tab */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab {
+	background-color: var(--vscode-tab-unfocusedInactiveBackground);
+}
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab {
+	background-color: var(--vscode-tab-inactiveBackground);
+}
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active {
+	background-color: var(--vscode-tab-unfocusedActiveBackground);
+}
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab.active {
+	background-color: var(--vscode-tab-activeBackground);
+}
+
+/* Tab Foreground Color in/active group/tab */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab {
+	color: var(--vscode-tab-unfocusedInactiveForeground);
+}
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab {
+	color: var(--vscode-tab-inactiveForeground);
+}
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active {
+	color: var(--vscode-tab-unfocusedActiveForeground);
+}
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab.active {
+	color: var(--vscode-tab-activeForeground);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab.selected:not(.active) {
+	background-color: var(--vscode-tab-selectedBackground);
+	color: var(--vscode-tab-selectedForeground);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab:not(.active) {
+	box-shadow: none;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active {
+	box-shadow: inset var(--vscode-shadow-active-tab);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab:hover:not(.active) {
+	box-shadow: var(--vscode-shadow-sm);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .tabs-and-actions-container.wrapping .tabs-container > .tab:last-child {
+	margin-right: var(--last-tab-margin-right); /* when tabs wrap, we need a margin away from the absolute positioned editor actions */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .tabs-and-actions-container.wrapping .tabs-container > .tab.last-in-row:not(:last-child) {
+	border-right: 0 !important; /* ensure no border for every last tab in a row except last row (#115046) */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink.has-icon.tab-actions-right,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink.has-icon.close-action-off:not(.sticky-compact),
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.has-icon.tab-actions-right,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.has-icon.close-action-off:not(.sticky-compact) {
+	padding-left: 5px; /* reduce padding when we show icons and are in shrinking mode and tab actions is not left (unless sticky-compact) */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fit {
+	width: 120px;
+	min-width: fit-content;
+	flex-shrink: 0;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed {
+	min-width: var(--tab-sizing-current-width, var(--tab-sizing-fixed-min-width, 50px));
+	max-width: var(--tab-sizing-current-width, var(--tab-sizing-fixed-max-width, 160px));
+	flex: 1 0 0; /* all tabs are evenly sized and grow */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.last-in-row {
+	/* prevent last tab in a row from moving to next row when tab widths are
+	 * fixed in case rounding errors make the fixed tabs grow over the size
+	 * of the tabs container */
+	min-width: calc(var(--tab-sizing-current-width, var(--tab-sizing-fixed-min-width, 50px)) - 1px);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .tabs-and-actions-container.wrapping .tabs-container > .tab.sizing-fit.last-in-row:not(:last-child) {
+	flex-grow: 1; /* grow the last tab in a row for a more homogeneous look except for last row (#113801) */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink {
+	min-width: 80px;
+	flex-basis: 0; /* all tabs are even */
+	flex-grow: 1; /* all tabs grow even */
+	max-width: fit-content;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fit.sticky-compact,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink.sticky-compact,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.sticky-compact,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fit.sticky-shrink,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink.sticky-shrink,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.sticky-shrink {
+
+	/** Sticky compact/shrink/fixed tabs do not scroll in case of overflow and are always above unsticky tabs which scroll under */
+	position: sticky;
+	z-index: 8;
+
+	/** Sticky compact/shrink/fixed tabs are even and never grow */
+	flex-basis: 0;
+	flex-grow: 0;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fit.sticky-compact,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink.sticky-compact,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.sticky-compact {
+
+	/** Sticky compact tabs have a fixed width of 38px */
+	width: 38px;
+	min-width: 38px;
+	max-width: 38px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fit.sticky-shrink,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink.sticky-shrink,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.sticky-shrink {
+
+	/** Sticky shrink tabs have a fixed width of 80px */
+	width: 80px;
+	min-width: 80px;
+	max-width: 80px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container.disable-sticky-tabs > .tab.sizing-fit.sticky-compact,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container.disable-sticky-tabs > .tab.sizing-shrink.sticky-compact,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container.disable-sticky-tabs > .tab.sizing-fixed.sticky-compact,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container.disable-sticky-tabs > .tab.sizing-fit.sticky-shrink,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container.disable-sticky-tabs > .tab.sizing-shrink.sticky-shrink,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container.disable-sticky-tabs > .tab.sizing-fixed.sticky-shrink {
+
+	/**
+	 * If sticky tabs are explicitly disabled, because width is too little, make sure
+	 * to reset all styles associated with sticky tabs. This includes position, z-index
+	 * and left property (which is set on the element itself, hence important is needed).
+	 */
+	position: relative;
+	z-index: unset;
+	left: unset !important;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .tab-fade-hider {
+	display: none;
+}
+
+/* Intentionally low specificity so the Modern UI style override, which renders this as a pill background, wins without !important. */
+.tabs-container > .tab > .tab-fill {
+	display: none;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink.tab-actions-left .tab-fade-hider,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink.close-action-off .tab-fade-hider,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.tab-actions-left .tab-fade-hider,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.close-action-off .tab-fade-hider {
+	display: flex;
+	flex: 0;
+	width: 5px; /* reserve space to hide tab fade when close button is left or off (fixes https://github.com/microsoft/vscode/issues/45728) */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink.tab-actions-left,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.tab-actions-left {
+	min-width: 80px; /* make more room for close button when it shows to the left */
+	padding-right: 5px; /* we need less room when sizing is shrink/fixed */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact) {
+	flex-direction: row-reverse;
+	padding-left: 0;
+	padding-right: 10px;
+}
+
+/* Tab border top/bottom */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab > .tab-border-top-container,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab > .tab-border-bottom-container {
+	display: none; /* hidden by default until a color is provided (see below) */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active.tab-border-top > .tab-border-top-container,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.selected.tab-border-top > .tab-border-top-container,
+.monaco-workbench .part.editor > .content .editor-group-container > .title:not(.two-tab-bars) .tabs-container > .tab.active.tab-border-bottom > .tab-border-bottom-container,
+.monaco-workbench .part.editor > .content .editor-group-container > .title.two-tab-bars .tabs-and-actions-container:not(:first-child) .tabs-container > .tab.active.tab-border-bottom > .tab-border-bottom-container,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty-border-top > .tab-border-top-container {
+	display: block;
+	position: absolute;
+	left: 0;
+	pointer-events: none;
+	width: 100%;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active.tab-border-top:not(:focus) > .tab-border-top-container,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.selected.tab-border-top:not(:focus) > .tab-border-top-container {
+	z-index: 6;
+	top: 0;
+	height: 1px;
+	background-color: var(--tab-border-top-color);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active.tab-border-bottom > .tab-border-bottom-container {
+	z-index: 10;
+	bottom: 0;
+	height: 1px;
+	background-color: var(--tab-border-bottom-color);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty-border-top:not(:focus) > .tab-border-top-container {
+	z-index: 6;
+	top: 0;
+	height: 2px;
+	background-color: var(--tab-dirty-border-top-color);
+}
+
+/* Tab Label */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .tab-label {
+	margin-top: auto;
+	margin-bottom: auto;
+	line-height: var(--editor-group-tab-height); /* aligns icon and label vertically centered in the tab */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink .tab-label,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed .tab-label {
+	position: relative;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink > .tab-label > .monaco-icon-label-container::after,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed > .tab-label > .monaco-icon-label-container::after {
+	content: ''; /* enables a linear gradient to overlay the end of the label when tabs overflow */
+	position: absolute;
+	right: 0;
+	width: 5px;
+	opacity: 1;
+	padding: 0;
+	/* the rules below ensure that the gradient does not impact top/bottom borders (https://github.com/microsoft/vscode/issues/115129) */
+	top: 1px;
+	bottom: 1px;
+	height: calc(100% - 2px);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink:focus > .tab-label > .monaco-icon-label-container::after,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed:focus > .tab-label > .monaco-icon-label-container::after {
+	opacity: 0; /* when tab has the focus this shade breaks the tab border (fixes https://github.com/microsoft/vscode/issues/57819) */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink > .tab-label.tab-label-has-badge::after,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed > .tab-label.tab-label-has-badge::after {
+	margin-right: 5px; /* with tab sizing shrink/fixed and badges, we want a right-margin because the close button is hidden. Use margin instead of padding to support animating the badge (https://github.com/microsoft/vscode/issues/242661) */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink:not(.tab-actions-left):not(.close-action-off) .tab-label {
+	padding-right: 5px; /* ensure that the gradient does not show when tab actions show https://github.com/microsoft/vscode/issues/189625*/
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sticky-compact:not(.has-icon) .monaco-icon-label {
+	text-align: center; /* ensure that sticky-compact tabs without icon have label centered */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fit .monaco-icon-label,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fit .monaco-icon-label > .monaco-icon-label-container {
+	overflow-x: visible; /* fixes https://github.com/microsoft/vscode/issues/20182 by ensuring the horizontal overflow is visible */
+
+	scrollbar-width: none; /* Firefox */
+	-ms-overflow-style: none; /* Internet Explorer 10+ */
+	&::-webkit-scrollbar {
+		display: none; /* Chrome, Safari, and Opera */
+	}
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink > .monaco-icon-label > .monaco-icon-label-container,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed > .monaco-icon-label > .monaco-icon-label-container {
+	text-overflow: clip;
+	flex: none;
+}
+
+.monaco-workbench.hc-black .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink > .monaco-icon-label > .monaco-icon-label-container,
+.monaco-workbench.hc-light .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink > .monaco-icon-label > .monaco-icon-label-container,
+.monaco-workbench.hc-black .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed > .monaco-icon-label > .monaco-icon-label-container,
+.monaco-workbench.hc-light .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed > .monaco-icon-label > .monaco-icon-label-container {
+	text-overflow: ellipsis;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab > .monaco-icon-label.italic > .monaco-icon-label-container {
+	/**
+	 * Browser rendering engines seem to have trouble to render italic labels
+	 * fully without clipping in case the parent container has `overflow: hidden`
+	 * and/or `flex: none`. We added those styles to fix other issues so a pragmatic
+	 * solution is to give the label container a bit more room to fully render.
+	 *
+	 * Refs: https://github.com/microsoft/vscode/issues/207409
+	 */
+	padding-right: 1px;
+}
+
+/* Tab Actions */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab > .tab-actions {
+	margin-top: auto;
+	margin-bottom: auto;
+	width: 28px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab > .tab-actions > .monaco-action-bar {
+	width: 28px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-right.sizing-shrink > .tab-actions,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-right.sizing-fixed > .tab-actions {
+	flex: 0;
+	overflow: hidden; /* let the tab actions be pushed out of view when sizing is set to shrink/fixed to make more room */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty.tab-actions-right.sizing-shrink > .tab-actions,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sticky.tab-actions-right.sizing-shrink > .tab-actions,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-right.sizing-shrink:hover > .tab-actions,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-right.sizing-shrink > .tab-actions:focus-within,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty.tab-actions-right.sizing-fixed > .tab-actions,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sticky.tab-actions-right.sizing-fixed > .tab-actions,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-right.sizing-fixed:hover > .tab-actions,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-right.sizing-fixed > .tab-actions:focus-within {
+	overflow: visible; /* ...but still show the tab actions on hover, focus and when dirty or sticky */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.close-action-off:not(.dirty) > .tab-actions,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sticky-compact > .tab-actions {
+	display: none; /* hide the tab actions when we are configured to hide it (unless dirty, but always when sticky-compact) */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab.active > .tab-actions .action-label,		/* always show tab actions for active tab */
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab > .tab-actions .action-label:focus,		/* always show tab actions on focus */
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab:hover > .tab-actions .action-label,		/* always show tab actions on hover */
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab.active:hover > .tab-actions .action-label,	/* always show tab actions on hover */
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab.sticky:not(.pinned-action-off) > .tab-actions .action-label,		/* always show tab actions for sticky tabs */
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab.dirty > .tab-actions .action-label {		/* always show tab actions for dirty tabs */
+	opacity: 1;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab > .tab-actions .actions-container {
+	justify-content: center;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab > .tab-actions .action-label.codicon {
+	color: inherit;
+	font-size: 16px;
+	padding: 2px;
+	width: 16px;
+	height: 16px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab.sticky.dirty > .tab-actions .action-label:not(:hover)::before,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sticky.dirty > .tab-actions .action-label:not(:hover)::before {
+	/* use `pinned-dirty` icon unicode for sticky-dirty indication */
+	content: var(--vscode-icon-pinned-dirty-content);
+	font-family: var(--vscode-icon-pinned-dirty-font-family);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab.dirty > .tab-actions .action-label:not(:hover)::before,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty > .tab-actions .action-label:not(:hover)::before {
+	/* use `circle-filled` icon unicode for dirty indication */
+	content: var(--vscode-icon-circle-filled-content);
+	font-family: var(--vscode-icon-circle-filled-font-family);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active > .tab-actions .action-label,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active:hover > .tab-actions .action-label,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty > .tab-actions .action-label,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sticky:not(.pinned-action-off) > .tab-actions .action-label,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab:hover > .tab-actions .action-label {
+	opacity: 0.5; /* show tab actions dimmed for inactive group */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab > .tab-actions .action-label {
+	opacity: 0;
+}
+
+/* Tab Actions: Off */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.close-action-off {
+	padding-right: 10px; /* give a little bit more room if tab actions is off */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink.close-action-off:not(.sticky-compact),
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.close-action-off:not(.sticky-compact) {
+	padding-right: 5px; /* we need less room when sizing is shrink/fixed (unless tab is sticky-compact) */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.close-action-off.dirty-border-top > .tab-actions {
+	display: none; /* hide dirty state when highlightModifiedTabs is enabled and when running without tab actions */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.close-action-off.dirty:not(.dirty-border-top):not(.sticky-compact) {
+	padding-right: 0; /* remove extra padding when we are running without tab actions (unless tab is sticky-compact) */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.close-action-off > .tab-actions {
+	pointer-events: none; /* don't allow tab actions to be clicked when running without tab actions */
+}
+
+/* Editor Actions Toolbar */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .editor-actions {
+	cursor: default;
+	flex: initial;
+	padding: 0 8px 0 4px;
+	height: var(--editor-group-tab-height);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .editor-actions.hidden {
+	display: none;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .editor-actions .action-item {
+	margin-right: 4px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title > .tabs-and-actions-container.wrapping .editor-actions {
+
+	/* When tabs are wrapped, position the editor actions at the end of the very last row */
+	position: absolute;
+	bottom: 0;
+	right: 0;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .editor-actions-separator {
+	display: none;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .editor-layout-actions {
+	display: none;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.two-tab-bars > .tabs-and-actions-container:first-child .editor-actions {
+
+	/* When multiple tab bars are visible, only show editor actions for the last tab bar */
+	display: none;
+}
+
+/* Drag and drop target */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.drop-target-left::after,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.drop-target-right::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	height: 100%;
+	width: 2px;
+	background-color: var(--vscode-tab-dragAndDropBorder);
+	pointer-events: none;
+	z-index: 11;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.drop-target-right::before {
+	left: 0;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.drop-target-left::after {
+	right: -2px; /* -2 to connect with drop-target-right */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.last-in-row.drop-target-left:not(:last-child)::after {
+	right: 0;
+}
+
+/* ==================== 来源：base/editortitlecontrol.css ==================== */
+/* Breadcrumbs (below multiple editor tabs) */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .breadcrumbs-below-tabs .breadcrumbs-control {
+	flex: 1 100%;
+	height: 22px;
+	cursor: default;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .breadcrumbs-below-tabs .breadcrumbs-control .monaco-icon-label {
+	height: 22px;
+	line-height: 22px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .breadcrumbs-below-tabs .breadcrumbs-control .monaco-icon-label::before {
+	height: 22px; /* tweak the icon size of the editor labels when icons are enabled */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .breadcrumbs-below-tabs .breadcrumbs-control .outline-element-icon {
+	padding-right: 3px;
+	height: 22px; /* tweak the icon size of the editor labels when icons are enabled */
+	line-height: 22px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .breadcrumbs-below-tabs .breadcrumbs-control .monaco-breadcrumb-item {
+	max-width: 80%;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .breadcrumbs-below-tabs .breadcrumbs-control .monaco-breadcrumb-item::before {
+	width: 16px;
+	height: 22px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .breadcrumbs-below-tabs .breadcrumbs-control .monaco-breadcrumb-item:last-child {
+	padding-right: 8px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .breadcrumbs-below-tabs .breadcrumbs-control .monaco-breadcrumb-item:last-child .codicon:last-child {
+	display: none; /* hides chevrons when last item */
+}
+
+/* ==================== 来源：base/breadcrumbscontrol.css ==================== */
+.monaco-workbench.vs .breadcrumbs-control {
+	border-bottom: 1px solid var(--vscode-editorWidget-border);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container .breadcrumbs-control.hidden {
+	display: none;
+}
+
+.monaco-workbench .breadcrumbs-control.with-editor-type {
+	display: flex;
+	flex-direction: row;
+	align-items: stretch;
+}
+
+.monaco-workbench .breadcrumbs-control.with-editor-type > .monaco-scrollable-element {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.monaco-workbench .breadcrumbs-control.with-editor-type > .breadcrumbs-editor-type {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	max-width: 40%;
+	padding: 0 4px 0 8px;
+	cursor: pointer;
+	font-size: 11px;
+	background: var(--vscode-breadcrumb-background);
+	color: var(--vscode-breadcrumb-foreground);
+}
+
+.monaco-workbench .breadcrumbs-control.with-editor-type > .breadcrumbs-editor-type.hidden {
+	display: none;
+}
+
+.monaco-workbench .breadcrumbs-control.with-editor-type > .breadcrumbs-editor-type:hover {
+	color: var(--vscode-breadcrumb-focusForeground);
+}
+
+.monaco-workbench .breadcrumbs-control.with-editor-type > .breadcrumbs-editor-type > .label {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.monaco-workbench .breadcrumbs-control.with-editor-type > .breadcrumbs-editor-type > .codicon {
+	font-size: 13px;
+	margin-left: 2px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container .breadcrumbs-control .monaco-breadcrumb-item.selected .monaco-icon-label,
+.monaco-workbench .part.editor > .content .editor-group-container .breadcrumbs-control .monaco-breadcrumb-item.focused .monaco-icon-label {
+	text-decoration-line: underline;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container .breadcrumbs-control .monaco-breadcrumb-item.selected .hint-more,
+.monaco-workbench .part.editor > .content .editor-group-container .breadcrumbs-control .monaco-breadcrumb-item.focused .hint-more {
+	text-decoration-line: underline;
+}
+
+.monaco-workbench .monaco-breadcrumb-item.shows-symbol-icon .codicon[class*='codicon-symbol-'] {
+	padding-right: 6px;
+}
+
+/* breadcrumbs-picker-style */
+
+.monaco-workbench .monaco-breadcrumbs-picker .arrow {
+	position: absolute;
+	width: 0;
+	border-style: solid;
+}
+
+.monaco-workbench .monaco-breadcrumbs-picker .picker-item {
+	line-height: 22px;
+	flex: 1;
+}
+
+.monaco-workbench .monaco-breadcrumbs-picker .highlighting-tree {
+	height: 100%;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+.monaco-workbench .monaco-breadcrumbs-picker .highlighting-tree > .input {
+	padding: 5px 9px;
+	position: relative;
+	box-sizing: border-box;
+	height: 36px;
+}
+
+.monaco-workbench .monaco-breadcrumbs-picker .highlighting-tree > .tree {
+	height: calc(100% - 36px);
+}
+
+.monaco-workbench .monaco-breadcrumbs-picker .highlighting-tree.inactive > .input {
+	display: none;
+}
+
+.monaco-workbench .monaco-breadcrumbs-picker .highlighting-tree.inactive > .tree {
+	height: 100%;
+}
+
+.monaco-workbench .monaco-breadcrumbs-picker .highlighting-tree .monaco-highlighted-label .highlight {
+	font-weight: bold;
+}
+
+/* ==================== 来源：base/editorplaceholder.css ==================== */
+.monaco-editor-pane-placeholder {
+	padding: 0 16px 0 16px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+}
+
+.monaco-editor-pane-placeholder:focus {
+	outline: none !important;
+}
+
+.monaco-editor-pane-placeholder .editor-placeholder-icon-container .codicon {
+	font-size: 48px !important;
+}
+
+.monaco-editor-pane-placeholder .editor-placeholder-icon-container .codicon.codicon-error {
+	color: var(--vscode-editorError-foreground);
+}
+
+.monaco-editor-pane-placeholder .editor-placeholder-icon-container .codicon.codicon-warning {
+	color: var(--vscode-editorWarning-foreground);
+}
+
+.monaco-editor-pane-placeholder .editor-placeholder-icon-container .codicon.codicon-info,
+.monaco-editor-pane-placeholder .editor-placeholder-icon-container .codicon.codicon-workspace-untrusted {
+	color: var(--vscode-editorInfo-foreground);
+}
+
+.monaco-editor-pane-placeholder.max-height-200px .editor-placeholder-icon-container {
+	/* Hide the icon when height is limited */
+	display: none;
+}
+
+.monaco-editor-pane-placeholder .editor-placeholder-label-container {
+	font-size: 14px;
+	max-width: 450px;
+	text-align: center;
+	word-break: break-word;
+	user-select: text;
+	-webkit-user-select: text;
+}
+
+.monaco-editor-pane-placeholder .editor-placeholder-buttons-container {
+	display: flex;
+}
+
+.monaco-editor-pane-placeholder .editor-placeholder-buttons-container > .monaco-button {
+	margin: 4px 5px;
+}
+
+.monaco-editor-pane-placeholder .editor-placeholder-buttons-container > .monaco-button {
+	width: fit-content;
+	outline-offset: 2px !important;
+}
+
+/* ==================== 来源：base/editorstatus.css ==================== */
+.monaco-workbench .screen-reader-detected-explanation {
+	width: 420px;
+	top: 30px;
+	right: 6px;
+	padding: 1em;
+	cursor: default;
+}
+
+.monaco-workbench .screen-reader-detected-explanation .cancel {
+	position: absolute;
+	top: 0;
+	right: 0;
+	padding: .5em;
+	width: 22px;
+	height: 22px;
+	border: none;
+	cursor: pointer;
+}
+
+.monaco-workbench .screen-reader-detected-explanation h2 {
+	margin: 0;
+	padding: 0;
+	font-weight: 400;
+	font-size: 1.8em;
+}
+
+.monaco-workbench .screen-reader-detected-explanation p {
+	font-size: 1.2em;
+}
+
+.monaco-workbench .screen-reader-detected-explanation hr {
+	border: 0;
+	height: 2px;
+}
+
+.monaco-workbench .screen-reader-detected-explanation .buttons {
+	display: flex;
+}
+
+.monaco-workbench .screen-reader-detected-explanation .buttons a {
+	font-size: 13px;
+	padding-left: 12px;
+	padding-right: 12px;
+	margin-right: 5px;
+	max-width: fit-content;
+}
+
+/* ==================== 来源：style-override/tabs.css ==================== */
+/*
+ * Style-override module: "Tabs".
+ *
+ * Shared modern tab presentation used by the regular workbench and the Agents
+ * window: transparent, rounded, borderless pills with a subtle active highlight.
+ *
+ * All rules are gated behind the tab-specific `.modern-ui-tabs` class.
+ * StyleOverridesContribution toggles it on regular workbench containers when
+ * `workbench.experimental.modernUI` is enabled, while the Agents workbench
+ * applies it independently of the broader Modern UI modules.
+ */
+
+.modern-ui-tabs.monaco-workbench {
+	/* Translucent so they blend with whatever surface they overlay (e.g. the composite bar). */
+	--modern-ui-tab-active-background: color-mix(in srgb, var(--vscode-foreground) 22%, transparent);
+	--modern-ui-tab-hover-background: color-mix(in srgb, var(--vscode-foreground) 8%, transparent);
+	--modern-ui-editor-tab-action-active-background: color-mix(in srgb, var(--vscode-foreground) 22%, var(--vscode-editor-background));
+	--modern-ui-editor-tab-action-hover-background: color-mix(in srgb, var(--vscode-foreground) 8%, var(--vscode-editor-background));
+}
+
+.modern-ui-tabs.monaco-workbench.vs {
+	--modern-ui-tab-active-background: color-mix(in srgb, var(--vscode-foreground) 16%, transparent);
+	--modern-ui-tab-hover-background: color-mix(in srgb, var(--vscode-foreground) 6%, transparent);
+	--modern-ui-editor-tab-action-active-background: color-mix(in srgb, var(--vscode-foreground) 16%, var(--vscode-editor-background));
+	--modern-ui-editor-tab-action-hover-background: color-mix(in srgb, var(--vscode-foreground) 6%, var(--vscode-editor-background));
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title.tabs {
+	background-color: transparent !important;
+	cursor: default;
+	--editor-group-tab-height: 24px !important;
+}
+
+/* Compact tab height: 20px tab + 4px top + 4px bottom padding = 28px total.
+ * 20px is the minimum to fit the tab action icons (16px codicon + 2px padding on each side). */
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title.tabs.compact-height {
+	--editor-group-tab-height: 20px !important;
+}
+
+.modern-ui-tabs .part.editor .tabs-container > .tab {
+	background-color: transparent !important;
+	border-right: none !important;
+	border-radius: var(--vscode-cornerRadius-small);
+	font-size: var(--vscode-fontSize-body1) !important;
+	font-weight: var(--vscode-fontWeight-regular);
+	box-shadow: none !important;
+	padding: 0 var(--vscode-spacing-size80) 0 var(--vscode-spacing-size40) !important;
+	--tab-border-top-color: transparent !important;
+}
+
+.modern-ui-tabs .part.editor .tabs-and-actions-container.wrapping .tabs-container > .tab:last-child {
+	margin-right: calc(var(--last-tab-margin-right) + var(--vscode-spacing-size40)) !important;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title > .tabs-and-actions-container.wrapping .tabs-container > .tab {
+	min-height: calc(var(--editor-group-tab-height) + var(--vscode-spacing-size20) * 2);
+	border-block: var(--vscode-spacing-size20) solid transparent;
+}
+
+.modern-ui-tabs .part.editor .tabs-and-actions-container.wrapping .tabs-container {
+	row-gap: 0;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor .tabs-container > .tab > .tab-fill {
+	display: block;
+	position: absolute;
+	inset: 0 var(--vscode-spacing-size20);
+	z-index: 0;
+	border-radius: var(--vscode-cornerRadius-small);
+	box-sizing: border-box;
+	pointer-events: none;
+}
+
+.modern-ui-tabs .part.editor .tabs-container > .tab > .tab-label {
+	position: relative;
+	z-index: 1;
+}
+
+.modern-ui-tabs .part.editor .tabs-container > .tab > .tab-label > .monaco-icon-label-container {
+	font-weight: var(--vscode-fontWeight-semiBold);
+}
+
+
+.modern-ui-tabs .part.editor .tabs-container > .tab.sticky-compact {
+	justify-content: center;
+	padding: 0 !important;
+	width: 28px !important;
+	min-width: 28px !important;
+	max-width: 28px !important;
+	flex: 0 0 28px !important;
+}
+
+.modern-ui-tabs .part.editor .tabs-container > .tab.sticky-compact > .tab-label {
+	flex: 0 1 auto;
+}
+
+.modern-ui-tabs .part.editor .tabs-container > .tab.sticky-compact.has-icon > .tab-label {
+	width: 16px;
+	min-width: 16px;
+	max-width: 16px;
+	flex: 0 0 16px;
+	transform: translateX(-1px);
+}
+
+.modern-ui-tabs .part.editor .tabs-container > .tab.sticky-compact.has-icon > .tab-label::before {
+	padding-right: 0;
+}
+
+.modern-ui-tabs .part.editor .tabs-container > .tab.sticky-compact.has-icon > .tab-label > .monaco-icon-label-container {
+	display: none;
+}
+
+.modern-ui-tabs .part.editor .tabs-container > .tab.sticky-compact.has-icon > .tab-label > .monaco-icon-label-iconpath {
+	margin-right: 0;
+}
+
+.modern-ui-tabs .part.editor .tabs-container > .tab.tab-actions-left:not(.sticky-compact) {
+	flex-direction: row;
+	padding: 0 var(--vscode-spacing-size80) 0 var(--vscode-spacing-size40) !important;
+}
+
+.modern-ui-tabs .part.editor .tabs-container > .tab.close-action-off:not(.sticky-compact) {
+	padding: 0 var(--vscode-spacing-size80) 0 var(--vscode-spacing-size40) !important;
+}
+
+.modern-ui-tabs .part.editor .tabs-container > .tab.dirty:not(.sticky-compact):not(.tab-actions-left):not(.close-action-off.dirty-border-top),
+.modern-ui-tabs .part.editor .tabs-container > .tab.sticky:not(.sticky-compact):not(.pinned-action-off):not(.tab-actions-left) {
+	padding-right: var(--vscode-spacing-size280) !important;
+}
+
+.modern-ui-tabs .part.editor .tabs-container > .tab.dirty.tab-actions-left:not(.sticky-compact),
+.modern-ui-tabs .part.editor .tabs-container > .tab.sticky.tab-actions-left:not(.sticky-compact):not(.pinned-action-off) {
+	padding-left: var(--vscode-spacing-size240) !important;
+	padding-right: var(--vscode-spacing-size80) !important;
+}
+
+.modern-ui-tabs .part.editor .tabs-container > .tab.sizing-fit:not(.sticky-compact) {
+	width: auto !important;
+	min-width: 0 !important;
+	flex: 0 0 auto !important;
+}
+
+/* Center tabs vertically and strip the bottom border so the pills float. */
+.modern-ui-tabs .part.editor .tabs-and-actions-container {
+	--tabs-border-bottom-color: transparent !important;
+	align-items: center;
+	padding: var(--vscode-spacing-size20) 0 0 var(--vscode-spacing-size20);
+}
+
+/* In two-tab-bars mode the border-block-width rules below own every vertical gutter, so the
+ * container must not add its own top padding to either the pinned or the unpinned row. */
+.modern-ui-tabs .part.editor .title.two-tab-bars > .tabs-and-actions-container {
+	padding-top: 0;
+}
+
+/* Move the bottom gutter into the scrollable element so the horizontal
+ * scrollbar sits below the tab pills without increasing total height. */
+.modern-ui-tabs .part.editor .tabs-and-actions-container > .monaco-scrollable-element {
+	padding-bottom: var(--vscode-spacing-size40);
+}
+
+/* Grow the contiguous tab boxes around the fixed-height fills. Their transparent
+ * borders create visual gaps without introducing dead space between hit targets. */
+.modern-ui-tabs.monaco-workbench .part.editor .tabs-and-actions-container:not(.wrapping) {
+	padding-top: 0;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor .tabs-and-actions-container:not(.wrapping) > .monaco-scrollable-element {
+	padding-bottom: 0;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor .tabs-and-actions-container:not(.wrapping) .tabs-container,
+.modern-ui-tabs.monaco-workbench .part.editor .tabs-and-actions-container:not(.wrapping) .tabs-container > .tab {
+	min-height: calc(var(--editor-group-tab-height) + var(--vscode-spacing-size40) * 2);
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor .tabs-and-actions-container:not(.wrapping) .tabs-container > .tab {
+	border-block: var(--vscode-spacing-size40) solid transparent;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tabs-bar-add-tab {
+	height: auto;
+	align-self: stretch;
+	position: sticky;
+	right: 0;
+	z-index: 9;
+	background: var(--vscode-editor-background);
+}
+
+/* Keep 24px fills inside 32px hit targets while avoiding an 8px double gutter
+ * between separate pinned and unpinned rows. */
+.modern-ui-tabs.monaco-workbench .part.editor .title.two-tab-bars > .tabs-and-actions-container:first-child .tabs-container > .tab {
+	border-block-width: var(--vscode-spacing-size60) var(--vscode-spacing-size20);
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor .title.two-tab-bars > .tabs-and-actions-container:not(:first-child) .tabs-container > .tab {
+	border-block-width: var(--vscode-spacing-size20) var(--vscode-spacing-size60);
+}
+
+.modern-ui-tabs .part.editor .tabs-container > .tab .tab-border-bottom-container {
+	display: none !important;
+}
+
+/* The fill shares the tab action button's opaque background so the two blend seamlessly. High
+ * contrast themes keep the fill transparent and communicate state through its stroke instead. */
+.modern-ui-tabs.monaco-workbench:not(:is(.hc-black, .hc-light)) .part.editor .tabs-container > .tab:hover:not(.selected):not(.active) > .tab-fill {
+	background-color: var(--modern-ui-editor-tab-action-hover-background);
+}
+
+.modern-ui-tabs.monaco-workbench:not(:is(.hc-black, .hc-light)) .part.editor .tabs-container > .tab.selected:not(.active) > .tab-fill {
+	background-color: var(--vscode-tab-selectedBackground);
+}
+
+.modern-ui-tabs.monaco-workbench:not(:is(.hc-black, .hc-light)) .part.editor .tabs-container > .tab.active > .tab-fill {
+	background-color: var(--modern-ui-editor-tab-action-active-background);
+}
+
+/* The selected / multi-selected stroke hugs the pill, so it lives on the fill rather than the
+ * full-height tab box. */
+.modern-ui-tabs.monaco-workbench:not(:is(.hc-black, .hc-light)) .part.editor .tabs-container > .tab.selected:not(.active).tab-border-top > .tab-fill,
+.modern-ui-tabs.monaco-workbench:not(:is(.hc-black, .hc-light)) .part.editor .tabs-container > .tab.active.multi-selected.tab-border-top > .tab-fill {
+	border: var(--vscode-strokeThickness) solid var(--tab-border-top-color);
+}
+
+.modern-ui-tabs.monaco-workbench:not(:is(.hc-black, .hc-light)) .part.editor .tabs-container > .tab.selected:not(.active).tab-border-top > .tab-fill {
+	--tab-border-top-color: var(--vscode-tab-selectedBorderTop) !important;
+}
+
+.modern-ui-tabs.monaco-workbench:not(:is(.hc-black, .hc-light)) .part.editor .tabs-container > .tab.active.multi-selected.tab-border-top > .tab-fill {
+	--tab-border-top-color: var(--vscode-tab-activeBorderTop, var(--vscode-tab-selectedBorderTop)) !important;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor .tabs-container > .tab:is(.sizing-shrink, .sizing-fixed) > .tab-label > .monaco-icon-label-container {
+	flex: 1 !important;
+	min-width: 0;
+	text-overflow: ellipsis !important;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor .tabs-container > .tab:is(.sizing-shrink, .sizing-fixed) > .tab-label > .monaco-icon-label-container::after {
+	display: none;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab:is(.sizing-shrink, .sizing-fixed) > .tab-label {
+	padding-right: 0;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor .tabs-container > .tab > .tab-fade-hider {
+	display: none;
+}
+
+/*
+ * Overlay tab actions on the label instead of reserving a trailing/leading
+ * column. The action surface inherits the tab background while revealed so
+ * label text and icons beneath it do not compete with the action glyph.
+ */
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab > .tab-actions {
+	position: absolute;
+	z-index: 7;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	margin: 0 var(--vscode-spacing-size20);
+	width: 24px;
+	overflow: visible;
+	border-radius: 0 var(--vscode-cornerRadius-small) var(--vscode-cornerRadius-small) 0;
+	pointer-events: none;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab > .tab-actions > .monaco-action-bar {
+	width: 24px;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left > .tab-actions {
+	right: auto;
+	left: 0;
+	border-radius: var(--vscode-cornerRadius-small) 0 0 var(--vscode-cornerRadius-small);
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty-border-top > .tab-actions {
+	top: var(--vscode-spacing-size20);
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty-border-top > .tab-actions {
+	top: 0;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab:not(.close-action-off):hover > .tab-actions,
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab:not(.close-action-off) > .tab-actions:focus-within {
+	background-color: var(--modern-ui-editor-tab-action-hover-background);
+	pointer-events: auto;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active:not(.close-action-off):hover > .tab-actions,
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active:not(.close-action-off) > .tab-actions:focus-within {
+	background-color: var(--modern-ui-editor-tab-action-active-background);
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.selected:not(.active):not(.close-action-off):hover > .tab-actions,
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.selected:not(.active):not(.close-action-off) > .tab-actions:focus-within {
+	--tab-border-top-color: var(--vscode-tab-selectedBorderTop);
+	background-color: var(--vscode-tab-selectedBackground);
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active.multi-selected:not(.close-action-off):hover > .tab-actions,
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active.multi-selected:not(.close-action-off) > .tab-actions:focus-within {
+	--tab-border-top-color: var(--vscode-tab-activeBorderTop, var(--vscode-tab-selectedBorderTop));
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.selected:not(.active).tab-border-top:not(.close-action-off):hover > .tab-actions,
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.selected:not(.active).tab-border-top:not(.close-action-off) > .tab-actions:focus-within,
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active.multi-selected.tab-border-top:not(.close-action-off):hover > .tab-actions,
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active.multi-selected.tab-border-top:not(.close-action-off) > .tab-actions:focus-within {
+	border-top: var(--vscode-strokeThickness) solid var(--tab-border-top-color);
+	border-right: var(--vscode-strokeThickness) solid var(--tab-border-top-color);
+	border-bottom: var(--vscode-strokeThickness) solid var(--tab-border-top-color);
+	box-sizing: border-box;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.selected:not(.active).tab-border-top.tab-actions-left:not(.close-action-off):hover > .tab-actions,
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.selected:not(.active).tab-border-top.tab-actions-left:not(.close-action-off) > .tab-actions:focus-within,
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active.multi-selected.tab-border-top.tab-actions-left:not(.close-action-off):hover > .tab-actions,
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active.multi-selected.tab-border-top.tab-actions-left:not(.close-action-off) > .tab-actions:focus-within {
+	border-right: 0;
+	border-left: var(--vscode-strokeThickness) solid var(--tab-border-top-color);
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab:not(.dirty):not(.sticky):not(:hover) > .tab-actions .action-label:not(:focus) {
+	opacity: 0;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty > .tab-actions .action-label,
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sticky:not(.pinned-action-off) > .tab-actions .action-label,
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab:not(.close-action-off):hover > .tab-actions .action-label,
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab > .tab-actions .action-label:focus {
+	opacity: 1;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty:not(.close-action-off):hover > .tab-actions .action-label.codicon-close::before,
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty > .tab-actions .action-label.codicon-close:focus::before {
+	content: var(--vscode-icon-close-content);
+	font-family: var(--vscode-icon-close-font-family);
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty:not(.close-action-off):hover > .tab-actions .action-label.codicon-pinned::before,
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty > .tab-actions .action-label.codicon-pinned:focus::before {
+	content: var(--vscode-icon-pinned-content);
+	font-family: var(--vscode-icon-pinned-font-family);
+}
+
+/* Keep scrolling tabs from showing through compact pinned pills and their spacing. */
+.modern-ui-tabs .part.editor .tabs-container > .tab.sticky-compact {
+	background-color: transparent !important;
+}
+
+.modern-ui-tabs .part.editor .tabs-and-actions-container > .monaco-scrollable-element > .sticky-tabs-background {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 7;
+	width: 0;
+	height: var(--editor-group-tab-height);
+	background-color: var(--vscode-editor-background);
+	pointer-events: none;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title > .tabs-and-actions-container > .monaco-scrollable-element .scrollbar {
+	z-index: 11;
+}
+
+.modern-ui-tabs .part.editor .tabs-container > .tab .tab-border-top-container {
+	display: none !important;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty.dirty-border-top > .tab-border-top-container {
+	display: block !important;
+	position: absolute;
+	z-index: 8;
+	top: 0;
+	left: var(--vscode-spacing-size20);
+	width: calc(100% - var(--vscode-spacing-size40));
+	height: 2px;
+	border: none;
+	border-radius: var(--vscode-cornerRadius-small) var(--vscode-cornerRadius-small) 0 0;
+	background-color: var(--tab-dirty-border-top-color);
+	pointer-events: none;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.drop-target-left:not(.last-in-row):not(:last-child)::after {
+	display: none;
+}
+
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.drop-target-left:not(.last-in-row) + .tab.drop-target-right::before {
+	left: calc(-1 * var(--vscode-spacing-size20));
+	transform: translateX(-50%);
+}
+
+/*
+ * Pane tabs (primary side bar, panel and auxiliary side bar) use the full part
+ * header as a contiguous hit target. The indicator owns the inset 24px visual
+ * fill so spacing between pills does not create dead space between targets.
+ */
+.modern-ui-tabs .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container,
+.modern-ui-tabs .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar,
+.modern-ui-tabs .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar,
+.modern-ui-tabs .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar > .actions-container {
+	height: 100%;
+}
+
+.modern-ui-tabs .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar > .actions-container {
+	align-items: stretch;
+	gap: 0;
+}
+
+.modern-ui-tabs .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item {
+	align-self: stretch;
+	box-sizing: border-box;
+	height: 100%;
+	min-height: 100%;
+	max-height: 100%;
+	margin: 0;
+	border-block: var(--vscode-spacing-size40) solid transparent;
+	border-radius: 0;
+	background-color: transparent !important;
+}
+
+.style-override.modern-ui-tabs .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item {
+	height: var(--vscode-spacing-size320);
+	min-height: var(--vscode-spacing-size320);
+	max-height: var(--vscode-spacing-size320);
+}
+
+.modern-ui-tabs .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:not(.icon) {
+	text-transform: none !important;
+	padding: 0 var(--vscode-spacing-size100);
+}
+
+.modern-ui-tabs .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.icon {
+	flex: 0 0 var(--vscode-spacing-size280);
+	width: var(--vscode-spacing-size280);
+	min-width: var(--vscode-spacing-size280);
+	max-width: var(--vscode-spacing-size280);
+	padding: 0 var(--vscode-spacing-size60);
+}
+
+.modern-ui-tabs .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item > .active-item-indicator {
+	top: 50%;
+	right: var(--vscode-spacing-size20);
+	bottom: auto;
+	left: var(--vscode-spacing-size20);
+	z-index: 0;
+	width: auto;
+	height: var(--vscode-spacing-size240);
+	border-radius: var(--vscode-cornerRadius-small);
+	transform: translateY(-50%);
+}
+
+.modern-ui-tabs.monaco-workbench .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.icon > .active-item-indicator {
+	top: 50%;
+	right: var(--vscode-spacing-size20);
+	bottom: auto;
+	left: var(--vscode-spacing-size20);
+	width: auto;
+}
+
+.modern-ui-tabs.monaco-workbench .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.icon .badge.compact .badge-content {
+	top: 13px;
+	right: var(--vscode-spacing-size20);
+}
+
+.modern-ui-tabs .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item > :is(.action-label, .badge) {
+	position: relative;
+	z-index: 1;
+}
+
+.modern-ui-tabs .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:not(.icon) .action-label {
+	font-size: var(--vscode-fontSize-body1);
+	font-weight: var(--vscode-fontWeight-semiBold);
+	line-height: 22px; /* keep consistent with other 22px title/control heights */
+}
+
+.modern-ui-tabs .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:not(.icon).checked > .active-item-indicator,
+.modern-ui-tabs.monaco-workbench:not(.hc-black):not(.hc-light) .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container:not(.dragged-over):not(.dragged-over-head):not(.dragged-over-tail) > .composite-bar > .monaco-action-bar .action-item.icon.checked:not(:active) > .active-item-indicator {
+	background-color: var(--modern-ui-tab-active-background) !important;
+}
+
+.modern-ui-tabs .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:not(.icon):not(.checked):hover > .active-item-indicator {
+	background-color: var(--modern-ui-tab-hover-background);
+}
+
+.modern-ui-tabs.monaco-workbench:not(.hc-black):not(.hc-light) .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container:not(.dragged-over):not(.dragged-over-head):not(.dragged-over-tail) > .composite-bar > .monaco-action-bar .action-item.icon:not(.checked):not(:active):hover > .active-item-indicator {
+	background-color: var(--vscode-list-hoverBackground);
+}
+
+.modern-ui-tabs.monaco-workbench:not(:is(.hc-black, .hc-light)) .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:focus:not(.clicked) > .active-item-indicator {
+	outline: var(--vscode-strokeThickness) solid var(--vscode-focusBorder);
+	outline-offset: calc(-1 * var(--vscode-strokeThickness));
+}
+
+.modern-ui-tabs .pane-composite-part > :is(.title, .header-or-footer) > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:focus > .active-item-indicator:before {
+	display: none;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab,
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab.active,
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab.selected,
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab:hover {
+	background-color: transparent !important;
+	box-shadow: none !important;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab:hover > .tab-actions,
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab > .tab-actions:focus-within {
+	background-color: var(--vscode-editorGroupHeader-tabsBackground, var(--vscode-editor-background)) !important;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab > .tab-actions .action-label {
+	background-color: transparent !important;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab:is(.active, .selected):hover > .tab-actions {
+	border-top: var(--vscode-strokeThickness) solid var(--vscode-contrastActiveBorder);
+	border-right: var(--vscode-strokeThickness) solid var(--vscode-contrastActiveBorder);
+	border-bottom: var(--vscode-strokeThickness) solid var(--vscode-contrastActiveBorder);
+	box-sizing: border-box;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab:not(.active):not(.selected):hover > .tab-actions {
+	border-top: var(--vscode-strokeThickness) dashed var(--vscode-contrastActiveBorder);
+	border-right: var(--vscode-strokeThickness) dashed var(--vscode-contrastActiveBorder);
+	border-bottom: var(--vscode-strokeThickness) dashed var(--vscode-contrastActiveBorder);
+	box-sizing: border-box;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab > .tab-actions:focus-within {
+	border-top: var(--vscode-strokeThickness) solid var(--vscode-focusBorder);
+	border-right: var(--vscode-strokeThickness) solid var(--vscode-focusBorder);
+	border-bottom: var(--vscode-strokeThickness) solid var(--vscode-focusBorder);
+	box-sizing: border-box;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab:is(.active, .selected).tab-actions-left:hover > .tab-actions {
+	border-right: 0;
+	border-left: var(--vscode-strokeThickness) solid var(--vscode-contrastActiveBorder);
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab:not(.active):not(.selected).tab-actions-left:hover > .tab-actions {
+	border-right: 0;
+	border-left: var(--vscode-strokeThickness) dashed var(--vscode-contrastActiveBorder);
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab.tab-actions-left > .tab-actions:focus-within {
+	border-right: 0;
+	border-left: var(--vscode-strokeThickness) solid var(--vscode-focusBorder);
+}
+
+/* The stroke lives on the fill, so suppress the tab's own outline to avoid a second, full-height ring. */
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab {
+	outline: none !important;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab:is(.active, .selected):not(:focus) > .tab-fill {
+	border: var(--vscode-strokeThickness) solid var(--vscode-contrastActiveBorder) !important;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab:not(.active):not(.selected):not(:focus):hover > .tab-fill {
+	border: var(--vscode-strokeThickness) dashed var(--vscode-contrastActiveBorder) !important;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab:focus > .tab-fill {
+	border: var(--vscode-strokeThickness) solid var(--vscode-focusBorder) !important;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab:not(.active):not(.selected):focus:hover {
+	background-color: transparent !important;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab .tab-label,
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab .tab-label a {
+	outline: none !important;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab.active > .tab-border-bottom-container {
+	display: none;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab:hover > .tab-border-bottom-container {
+	display: none;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab:not(.dirty):not(.sticky):not(:hover) > .tab-actions .action-label:not(:focus) {
+	opacity: 0 !important;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab.dirty > .tab-actions .action-label,
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab.sticky:not(.pinned-action-off) > .tab-actions .action-label,
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab:hover > .tab-actions .action-label,
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container .tabs-container > .tab > .tab-actions .action-label:focus {
+	opacity: 1 !important;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .pane-composite-part > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item,
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .pane-composite-part > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item,
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .pane-composite-part > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .active-item-indicator,
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .pane-composite-part > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .active-item-indicator {
+	background-color: transparent !important;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .pane-composite-part > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked .action-label,
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .pane-composite-part > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:hover .action-label,
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .pane-composite-part > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked .action-label,
+:is(.hc-black, .hc-light).modern-ui-tabs.monaco-workbench .pane-composite-part > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:hover .action-label {
+	outline: none !important;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs .pane-composite-part > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .active-item-indicator:before,
+:is(.hc-black, .hc-light).modern-ui-tabs .pane-composite-part > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .active-item-indicator:before {
+	display: none !important;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs .pane-composite-part > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item,
+:is(.hc-black, .hc-light).modern-ui-tabs .pane-composite-part > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item {
+	outline: none !important;
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs .pane-composite-part > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked:not(:focus) > .active-item-indicator,
+:is(.hc-black, .hc-light).modern-ui-tabs .pane-composite-part > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked:not(:focus) > .active-item-indicator {
+	outline: var(--vscode-strokeThickness) solid var(--vscode-contrastActiveBorder);
+	outline-offset: calc(-1 * var(--vscode-strokeThickness));
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs .pane-composite-part > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:not(.checked):not(:focus):hover > .active-item-indicator,
+:is(.hc-black, .hc-light).modern-ui-tabs .pane-composite-part > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:not(.checked):not(:focus):hover > .active-item-indicator {
+	outline: var(--vscode-strokeThickness) dashed var(--vscode-contrastActiveBorder);
+	outline-offset: calc(-1 * var(--vscode-strokeThickness));
+}
+
+:is(.hc-black, .hc-light).modern-ui-tabs .pane-composite-part > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:focus > .active-item-indicator,
+:is(.hc-black, .hc-light).modern-ui-tabs .pane-composite-part > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:focus > .active-item-indicator {
+	outline: var(--vscode-strokeThickness) solid var(--vscode-focusBorder) !important;
+	outline-offset: calc(-1 * var(--vscode-strokeThickness));
+}
+
+/*
+ * Drop the checked underline in favour of the rounded background while retaining
+ * the base keyboard-focus indicator.
+ */
+.modern-ui-tabs .pane-composite-part > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked:not(:focus) .active-item-indicator:before,
+.modern-ui-tabs .pane-composite-part > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked:not(:focus) .active-item-indicator:before {
+	border-top-color: transparent !important;
+	border-top-width: 0 !important;
+	border-bottom-color: transparent !important;
+	border-bottom-width: 0 !important;
+}
+
+.modern-ui-tabs .part.editor > .content .editor-group-container > .title .tabs-container > .tab .tab-label a {
+	font-size: var(--vscode-fontSize-body1);
+	font-weight: var(--vscode-fontWeight-semiBold);
+}
+
+/*
+ * Dim the foreground of inactive tabs so the active tab reads as the clear
+ * focal point. The active tab keeps the full `--vscode-foreground` colour
+ * (paired with the stronger active background above).
+ *
+ * Skip labels that carry a file-decoration color class so git/problem
+ * decoration colors still apply to the entire tab label (name + description),
+ * matching classic UI behavior. See https://github.com/microsoft/vscode/issues/325246
+ */
+.modern-ui-tabs .part.editor > .content .editor-group-container > .title .tabs-container > .tab:not(.active) .tab-label:not([class*="monaco-decoration-itemColor"]) a {
+	color: color-mix(in srgb, var(--vscode-foreground) 50%, transparent) !important;
+}
+
+.modern-ui-tabs .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active .tab-label:not([class*="monaco-decoration-itemColor"]) a {
+	color: var(--vscode-foreground) !important;
+}
+
+.modern-ui-tabs .part.editor > .content .editor-group-container > .title .tabs-container > .tab.selected:not(.active) .tab-label:not([class*="monaco-decoration-itemColor"]) a {
+	color: var(--vscode-tab-selectedForeground) !important;
+}
+
+/* Ensure decoration color cascades to every part of the tab label. */
+.modern-ui-tabs .part.editor > .content .editor-group-container > .title .tabs-container > .tab .tab-label[class*="monaco-decoration-itemColor"] a,
+.modern-ui-tabs .part.editor > .content .editor-group-container > .title .tabs-container > .tab .tab-label[class*="monaco-decoration-itemColor"] .label-description,
+.modern-ui-tabs .part.editor > .content .editor-group-container > .title .tabs-container > .tab .tab-label[class*="monaco-decoration-itemColor"] .monaco-highlighted-label {
+	color: inherit !important;
+}
+
+/*
+ * Settings switcher tabs (User / Remote / Workspace / Folder) in the Settings
+ * editor header. These are action-bar items whose active state is drawn as a
+ * bottom-border underline on the `.action-label`. Give them the same rounded
+ * pill look as the editor and panel tabs: drop the underline, round the label
+ * and show a subtle background on the active (checked) tab.
+ */
+.modern-ui-tabs .settings-editor .settings-tabs-widget > .monaco-action-bar .action-item .action-label {
+	border-radius: var(--vscode-cornerRadius-small) !important;
+	border-bottom: none !important;
+	font-size: var(--vscode-fontSize-body1);
+	font-weight: var(--vscode-fontWeight-semiBold);
+	padding: 2px 8px !important;
+}
+
+.modern-ui-tabs .settings-editor .settings-tabs-widget > .monaco-action-bar .action-item .action-label.checked {
+	background-color: color-mix(in srgb, var(--vscode-foreground) 10%, transparent) !important;
+}
+
+.modern-ui-tabs .settings-editor .settings-tabs-widget > .monaco-action-bar .action-item .action-label.checked:not(:focus) {
+	border-bottom-color: transparent !important;
+}
+
+/* Drop the underline beneath the settings header controls row. */
+.modern-ui-tabs .settings-editor > .settings-header > .settings-header-controls {
+	border-bottom: none !important;
+}
+
+.modern-ui-tabs.monaco-workbench .pane-body.integrated-terminal .tabs-container.has-text .tabs-list .terminal-tabs-entry {
+	padding-left: 8px;
+	padding-right: 8px;
+}
+
+.modern-ui-tabs.monaco-workbench .pane-body.integrated-terminal .terminal-tabs-chat-entry {
+	padding: 4px;
+}
+
+.modern-ui-tabs.monaco-workbench .pane-body.integrated-terminal .tabs-list .codicon {
+	vertical-align: sub;
+}
+
+.modern-ui-tabs.monaco-workbench .pane-composite-part > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label,
+.modern-ui-tabs.monaco-workbench .pane-composite-part > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label {
+	padding: 0;
+	line-height: 24px;
+}
+
+.modern-ui-tabs.monaco-workbench .pane-body.integrated-terminal .tabs-list-container:not(.drop-target) {
+	background-color: var(--vscode-panel-background);
+}
+
+/* ==================== 来源：style-override/editorBorder.css ==================== */
+/*
+ * Style-override module: "Editor Border".
+ *
+ * Frames the editor area as a distinct card by drawing a subtle 1px border with
+ * rounded corners around the whole editor part (tabs, breadcrumbs and editor
+ * body). This separates the editor from the surrounding chrome (side bar,
+ * panel, auxiliary bar) and mirrors the card-like editor treatment used in the
+ * Agents window (src/vs/sessions/browser/media/style.css).
+ *
+ * The border is drawn with `box-sizing: border-box` so it sits inside the area
+ * the grid already allocates to the editor part — no margin is added, avoiding a
+ * relayout. `overflow: hidden` clips the editor content to the rounded corners.
+ * The floating editor window part (`.modal-editor-part`) is excluded.
+ *
+ * All rules are gated behind the `.style-override` class, which the
+ * StyleOverridesContribution toggles onto the workbench container(s) when the
+ * `workbench.experimental.modernUI` (Modern UI Update) setting is enabled.
+ * Without that class these rules never apply.
+ */
+
+.style-override .monaco-grid-view .part.editor:not(.modal-editor-part) {
+	border: var(--vscode-strokeThickness) solid var(--vscode-editorGroup-border, color-mix(in srgb, var(--vscode-foreground) 12%, transparent));
+	border-radius: var(--vscode-cornerRadius-large);
+	box-sizing: border-box;
+	overflow: hidden;
+	background-color: var(--vscode-editor-background);
+}
+
+/*
+ * The editor part paints a separator shadow on its leading edge (via the
+ * `::after` overlay) to set itself apart from the side bar. With the explicit
+ * border above that shadow is redundant and would double up, so suppress it.
+ */
+.style-override .monaco-grid-view .part.editor:not(.modal-editor-part)::after {
+	box-shadow: none;
+}
+
+/* Keep the editor frame aligned with the shared floating-surface border token. */
+.monaco-workbench.style-override.floating-panels .part.editor {
+	border-color: var(--vscode-surface-border, var(--vscode-widget-border, transparent)) !important;
+}
+
+.monaco-workbench.style-override .chat-view-position-left > .voice-agent-controls-wrapper {
+	.agent-sessions-container {
+		border-right-color: var(--vscode-surface-border, color-mix(in srgb, var(--vscode-foreground) 12%, transparent)) !important;
+	}
+}
+
+.monaco-workbench.style-override .chat-view-position-right > .voice-agent-controls-wrapper {
+	.agent-sessions-container {
+		border-left-color: var(--vscode-surface-border, color-mix(in srgb, var(--vscode-foreground) 12%, transparent)) !important;
+	}
+}
+
+/* ==================== 来源：style-override/fontRamp.css ==================== */
+/*
+ * Style-override module: "Font Ramp".
+ *
+ * Applies a single, disciplined typographic ramp across the workbench. Each role
+ * maps to a size and weight:
+ *
+ *   - Heading 1   26px / 600   welcome screen title
+ *   - Heading 2   18px / 600   title
+ *   - Heading 3   13px / 600   subtitle
+ *   - Body 1      13px / 400   primary text          (Strong: 600)
+ *   - Body 2      11px / 400   secondary text        (Strong: 600)
+ *   - Label 1     12px / 400   section titles        (Strong: 600)
+ *   - Label 2     11px / 400   metadata              (Strong: 600)
+ *   - Label 3     10px / 400   badges
+ *
+ * Headings, section titles, editor tabs and badges are mapped onto their
+ * canonical surfaces using the shared font-size and font-weight tokens.
+ *
+ * All rules are gated behind the `.style-override` class, which the
+ * StyleOverridesContribution toggles onto the workbench container(s) when the
+ * `workbench.experimental.modernUI` (Modern UI Update) setting is enabled. Without
+ * that class these rules never apply.
+ */
+
+/* Anchor the workbench base font on Body 1 so inheriting surfaces follow the ramp. */
+.style-override.monaco-workbench {
+	font-size: var(--vscode-fontSize-body1);
+}
+
+/* =============================================================================
+ * Headings — prominent titles rendered at SemiBold (600).
+ * ========================================================================== */
+
+/* Heading 1 (26px) — welcome / getting started screen title. */
+.style-override.monaco-workbench .part.editor > .content .gettingStartedContainer h1 {
+	font-size: var(--vscode-fontSize-heading1);
+	font-weight: var(--vscode-fontWeight-semiBold);
+}
+
+/* Heading 2 (18px) — welcome subtitle and secondary screen titles. */
+.style-override.monaco-workbench .part.editor > .content .gettingStartedContainer .subtitle,
+.style-override.monaco-workbench .part.editor > .content .gettingStartedContainer h2 {
+	font-size: var(--vscode-fontSize-heading2);
+	font-weight: var(--vscode-fontWeight-semiBold);
+}
+
+/* =============================================================================
+ * Label 1 (12px) — section titles.
+ * ========================================================================== */
+
+/* View pane (sidebar / panel section) header titles — section title, Strong. */
+.style-override .monaco-pane-view .pane > .pane-header .title {
+	font-size: var(--vscode-fontSize-label1);
+	font-weight: var(--vscode-fontWeight-semiBold);
+}
+
+/* Part (sidebar / auxiliary bar / panel) title labels — section title, Strong. */
+.style-override.monaco-workbench .part > .title > .title-label h2 {
+	font-size: var(--vscode-fontSize-label1);
+	font-weight: var(--vscode-fontWeight-semiBold);
+}
+
+/*
+ * Auxiliary bar single-composite header label (e.g. "Chat") — render it Strong
+ * like the part title-labels so it matches the primary side bar section header
+ * instead of looking like a lighter composite tab.
+ */
+.style-override.monaco-workbench .part.auxiliarybar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label {
+	font-weight: var(--vscode-fontWeight-semiBold);
+}
+
+/* Editor tab labels use Body 1 for comfortable readability at a normal viewing distance. */
+.style-override.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .tab-label {
+	font-size: var(--vscode-fontSize-body1);
+}
+
+/* =============================================================================
+ * Label 3 (10px) — badges and counters.
+ * ========================================================================== */
+
+.style-override .monaco-count-badge,
+.style-override .monaco-action-bar .badge .badge-content {
+	font-size: var(--vscode-fontSize-label3);
+}
+
+.style-override.monaco-workbench .activitybar > .content :not(.monaco-menu) > .monaco-action-bar .badge .badge-content {
+	font-weight: var(--vscode-fontWeight-regular);
+}
+
+/* =============================================================================
+ * Casing — replace ALL-CAPS labels with capitalized (title-case) text. The
+ * underlying strings are already properly cased, so these surfaces only need
+ * their `text-transform: uppercase` swapped for `capitalize`. The extra
+ * `.style-override` ancestor raises specificity over the base rules.
+ * ========================================================================== */
+
+/* View pane (sidebar / panel section) header titles. */
+.style-override .monaco-pane-view .pane > .pane-header > .title,
+/* Part titles (sidebar, auxiliary bar, panel) — but never editor filenames. */
+.style-override.monaco-workbench .part:not(.editor) > .title > .title-label h2,
+/*
+ * Panel / composite bar action-item labels. The font-size must land on the
+ * `.action-label` (the `<a>`), not the `.action-item` (the `<li>`): the base
+ * `.monaco-action-bar .action-label` rule (actionbar.css) sets font-size
+ * directly on the label, and a direct value always beats one inherited from the
+ * parent item, so targeting the item alone leaves the visible text at 11px.
+ */
+.style-override.monaco-workbench .pane-composite-part > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label,
+.style-override.monaco-workbench .pane-composite-part > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label,
+/* Notifications center header. */
+.style-override.monaco-workbench > .notifications-center > .notifications-center-header > .notifications-center-header-title,
+/* Debug call-stack session state labels. */
+.style-override .debug-pane .debug-call-stack .session > .state.label,
+/* Settings editor section headers. */
+.style-override .monaco-editor .settings-header-widget .title-container .title,
+/* Agent sessions list header ("SESSIONS"). */
+.style-override .chat-viewpane.has-sessions-control .agent-sessions-container .agent-sessions-title-container {
+	text-transform: capitalize;
+	font-size: var(--vscode-fontSize-label1);
+}
+
+/*
+ * Notifications center header title — the shared ramp above only handles casing
+ * and size. Its semibold weight lives here so all of this header's typography
+ * stays in one module.
+ */
+.style-override.monaco-workbench > .notifications-center > .notifications-center-header > .notifications-center-header-title {
+	font-weight: var(--vscode-fontWeight-semiBold);
+}
+
+/*
+ * File Explorer titles — respect the real casing of the workspace / folder name
+ * (user input). `text-transform: none` overrides both the base `uppercase` rule
+ * and the `capitalize` override above. System labels such as "Untitled
+ * (Workspace)" are already title-cased in source, so they still render
+ * correctly; only user-provided folder names (e.g. "vscode-dev") are left
+ * untouched.
+ */
+.style-override.monaco-workbench .part:not(.editor)[data-active-composite="workbench.view.explorer"] > .title > .title-label h2,
+.style-override .monaco-pane-view .pane > .pane-header > .icon.codicon-explorer-view-icon + .title {
+	text-transform: none;
+}
+
+/*
+ * Chat view title — the conversation title (e.g. "hello") shown in the chat
+ * view header. It is dynamic text (user / model generated), so respect its real
+ * casing rather than forcing ALL-CAPS like the base rule
+ * (chatViewTitleControl.css) does.
+ */
+.style-override .chat-viewpane .chat-view-title-container .chat-view-title-label {
+	text-transform: none;
+	font-size: var(--vscode-fontSize-label1);
+}
+
+/*
+ * Drop the active-tab underline on the auxiliary bar composite header so a
+ * single-composite header (e.g. the secondary side bar "Chat") reads as a plain
+ * section title that matches the primary side bar, rather than a highlighted
+ * tab. The base rules (auxiliaryBarPart.css) paint the indicator with
+ * `!important` from a `.part.auxiliarybar` selector, so the override must mirror
+ * those exact selectors (including the `:not(:focus)` / `.clicked:focus` states)
+ * and rely on the extra `.style-override` class to win on specificity.
+ */
+.style-override.monaco-workbench .part.auxiliarybar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked:not(:focus) .active-item-indicator:before,
+.style-override.monaco-workbench .part.auxiliarybar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked.clicked:focus .active-item-indicator:before,
+.style-override.monaco-workbench .part.auxiliarybar > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked:not(:focus) .active-item-indicator:before,
+.style-override.monaco-workbench .part.auxiliarybar > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked.clicked:focus .active-item-indicator:before {
+	border-top-color: transparent !important;
+	border-bottom-color: transparent !important;
+}
+
+.style-override .debug-pane .debug-call-stack .session > .state.label {
+	font-size: var(--vscode-fontSize-label2);
+}
+
+.style-override.monaco-workbench .agent-sessions-viewer {
+	.agent-session-section {
+		text-transform: none;
+	}
+
+	.agent-session-item .agent-session-details-row {
+		font-size: var(--vscode-fontSize-label2);
+	}
+}
+
+.style-override.monaco-workbench .chat-viewpane.has-sessions-control {
+	.agent-session-section {
+		padding-left: var(--vscode-spacing-size120);
+	}
+}
+
+.style-override.monaco-workbench .monaco-icon-label::after,
+.style-override.monaco-workbench .explorer-folders-view .explorer-item::after {
+	margin-right: var(--vscode-spacing-size80);
+	font-size: var(--vscode-fontSize-label2);
+}
+

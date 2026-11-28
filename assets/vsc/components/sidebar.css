@@ -1,0 +1,946 @@
+/* ============================================================
+ * sidebar.css — 组件完整样式链（1.133.0 提取，逐字未改）
+ * 拼接顺序 = 基础样式(base) -> Modern UI 覆盖(style-override)
+ * 各段来源：
+ *   - base/sidebarpart.css  (src/vs/workbench/browser/parts/sidebar/media/sidebarpart.css)
+ *   - base/paneviewlet.css  (src/vs/workbench/browser/parts/views/media/paneviewlet.css)
+ *   - base/views.css  (src/vs/workbench/browser/parts/views/media/views.css)
+ *   - base/paneview.css  (src/vs/base/browser/ui/splitview/paneview.css)
+ *   - base/list.css  (src/vs/base/browser/ui/list/list.css)
+ *   - base/countBadge.css  (src/vs/base/browser/ui/countBadge/countBadge.css)
+ *   - style-override/paneHeaders.css  (src/vs/workbench/contrib/styleOverrides/browser/media/paneHeaders.css)
+ * ============================================================ */
+
+/* ==================== 来源：base/sidebarpart.css ==================== */
+.monaco-workbench.nosidebar > .part.sidebar {
+	display: none !important;
+	visibility: hidden !important;
+}
+
+.monaco-workbench .part.sidebar .title-actions .actions-container {
+	justify-content: flex-end;
+}
+
+.monaco-workbench .part.sidebar .title-actions .action-item {
+	margin-right: 4px;
+}
+
+.monaco-workbench .part.sidebar > .title {
+	background-color: var(--vscode-sideBarTitle-background);
+}
+
+.monaco-workbench .part.sidebar > .title > .title-label h2 {
+	text-transform: uppercase;
+}
+
+.monaco-workbench .viewlet .collapsible.header .title {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.monaco-workbench .viewlet .collapsible.header .actions {
+	width: 0; /* not using display: none for keyboard a11y reasons */
+}
+
+.monaco-workbench .viewlet .split-view-view:hover > .header .actions,
+.monaco-workbench .viewlet .collapsible.header.focused .actions {
+	width: initial;
+	flex: 1;
+}
+
+.monaco-workbench .viewlet .collapsible.header .actions .action-label {
+	width: 28px;
+	background-size: 16px;
+	background-position: center center;
+	background-repeat: no-repeat;
+	margin-right: 0;
+	height: 22px;
+}
+
+.monaco-workbench .viewlet .collapsible.header .actions .action-label .label {
+	display: none;
+}
+
+.monaco-workbench .viewlet .collapsible.header.collapsed .actions {
+	display: none;
+}
+
+.monaco-workbench .viewlet .collapsible.header .action-label {
+	margin-right: 0.2em;
+	background-repeat: no-repeat;
+	width: 16px;
+	height: 16px;
+}
+
+.monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:focus,
+.monaco-workbench .part.sidebar > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:focus {
+	outline: 0 !important; /* activity bar indicates focus custom */
+}
+
+.monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label,
+.monaco-workbench .part.sidebar > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label {
+	outline-offset: 2px;
+}
+
+.hc-black .monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label,
+.hc-black .monaco-workbench .part.sidebar > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label,
+.hc-light .monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label,
+.hc-light .monaco-workbench .part.sidebar > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label {
+	border-radius: 0px;
+}
+
+.monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label::before,
+.monaco-workbench .part.sidebar > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label::before {
+	position: absolute;
+	left: 5px; /* place icon in center */
+}
+
+.monaco-workbench .part.sidebar > .header-or-footer.header > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked:not(:focus) .active-item-indicator:before,
+.monaco-workbench .part.sidebar > .header-or-footer.header > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked.clicked:focus .active-item-indicator:before,
+.monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked:not(:focus) .active-item-indicator:before,
+.monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked.clicked:focus .active-item-indicator:before {
+	border-top-color: var(--vscode-activityBarTop-activeBorder) !important;
+}
+
+.monaco-workbench .part.sidebar > .header-or-footer.footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked:not(:focus) .active-item-indicator:before,
+.monaco-workbench .part.sidebar > .header-or-footer.footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked.clicked:focus .active-item-indicator:before {
+	border-bottom-color: var(--vscode-activityBarTop-activeBorder) !important;
+}
+
+.monaco-workbench .part.sidebar > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:hover .action-label,
+.monaco-workbench .part.sidebar > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:focus .action-label,
+.monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:hover .action-label,
+.monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:focus .action-label {
+	color: var(--vscode-activityBarTop-foreground) !important;
+}
+
+.monaco-workbench .part.sidebar > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:hover .action-label.uri-icon,
+.monaco-workbench .part.sidebar > .header-or-footer > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:focus .action-label.uri-icon,
+.monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:hover .action-label.uri-icon,
+.monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:focus .action-label.uri-icon {
+	background-color: var(--vscode-activityBarTop-foreground) !important;
+}
+
+.monaco-workbench .sidebar.pane-composite-part > .title > .composite-bar-container {
+	flex: 1;
+}
+
+.monaco-workbench .sidebar.part.pane-composite-part > .composite.title.has-composite-bar > .title-actions {
+	flex: inherit;
+}
+
+.monaco-workbench .sidebar.pane-composite-part > .title.has-composite-bar > .title-actions .monaco-action-bar .action-item {
+	max-width: 150px;
+}
+
+/* ==================== 来源：base/paneviewlet.css ==================== */
+.monaco-pane-view .split-view-view:first-of-type > .pane > .pane-header {
+	border-top: none !important; /* less clutter: do not show any border for first views in a pane */
+}
+
+.monaco-pane-view .split-view-view:first-of-type > .pane {
+	border-left: none !important; /* less clutter: do not show any border for first views in a pane */
+}
+
+.monaco-pane-view .pane > .pane-header {
+	position: relative;
+}
+
+.monaco-pane-view .pane > .pane-header.not-collapsible .twisty-container {
+	display: none;
+}
+
+.monaco-pane-view .pane > .pane-header.not-collapsible .title {
+	margin-left: 8px;
+}
+
+.monaco-pane-view .pane > .pane-header > .actions.show-always,
+.monaco-pane-view .pane.expanded > .pane-header > .actions.show-expanded {
+	display: initial;
+}
+
+.monaco-pane-view .pane > .pane-header > .icon {
+	display: none;
+	width: 16px;
+	height: 16px;
+}
+
+.monaco-pane-view .pane.pane.horizontal:not(.expanded) > .pane-header > .icon {
+	display: inline;
+	margin-top: 4px;
+}
+
+.monaco-pane-view .pane > .pane-header h3.title {
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	font-size: 11px;
+	min-width: 3ch;
+	-webkit-margin-before: 0;
+	-webkit-margin-after: 0;
+}
+
+.monaco-pane-view .pane > .pane-header .description {
+	display: block;
+	font-weight: normal;
+	margin-left: 10px;
+	color: var(--vscode-panelTitle-inactiveForeground);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	text-transform: none;
+	white-space: nowrap;
+	flex-shrink: 100000;
+}
+
+.monaco-pane-view .pane > .pane-header .description .codicon {
+	font-size: 9px;
+	margin-left: 2px;
+}
+
+.monaco-pane-view .pane > .pane-header:not(.expanded) .description {
+	display: none;
+}
+
+.monaco-pane-view .pane.horizontal:not(.expanded) > .pane-header h3.title,
+.monaco-pane-view .pane.horizontal:not(.expanded) > .pane-header .description {
+	display: none;
+}
+
+.monaco-pane-view .pane .monaco-progress-container {
+	position: absolute;
+	left: 0;
+	top: -2px;
+	z-index: 5;
+}
+
+.monaco-pane-view .pane:not(.merged-header) .monaco-progress-container {
+	top: 20px;
+}
+
+/* ==================== 来源：base/views.css ==================== */
+/* File icons in trees */
+
+.file-icon-themable-tree.align-icons-and-twisties .monaco-tl-twistie:not(.force-twistie):not(.collapsible),
+.file-icon-themable-tree .align-icon-with-twisty .monaco-tl-twistie:not(.force-twistie):not(.collapsible),
+.file-icon-themable-tree.hide-arrows .monaco-tl-twistie:not(.force-twistie),
+.file-icon-themable-tree .monaco-tl-twistie.force-no-twistie {
+	background-image: none !important;
+	width: 0 !important;
+	padding-right: 0 !important;
+	visibility: hidden;
+}
+
+/* Misc */
+
+.file-icon-themable-tree .monaco-list-row .content .monaco-highlighted-label .highlight,
+.pane-body .monaco-tl-contents .monaco-highlighted-label .highlight {
+	color: unset !important;
+	background-color: var(--vscode-list-filterMatchBackground);
+	outline: 1px dotted var(--vscode-list-filterMatchBorder);
+	outline-offset: -1px;
+}
+
+.monaco-workbench .tree-explorer-viewlet-tree-view {
+	height: 100%;
+}
+
+.monaco-workbench .tree-explorer-viewlet-tree-view .message {
+	display: flex;
+	padding: 4px 12px 4px 18px;
+	user-select: text;
+	-webkit-user-select: text;
+}
+
+.monaco-workbench .tree-explorer-viewlet-tree-view .message p {
+	margin-top: 0px;
+	margin-bottom: 0px;
+	padding-bottom: 4px;
+}
+
+.monaco-workbench .tree-explorer-viewlet-tree-view .message ul {
+	padding-left: 24px;
+}
+
+.monaco-workbench .tree-explorer-viewlet-tree-view .message p > a {
+	color: var(--vscode-textLink-foreground);
+}
+
+.monaco-workbench .tree-explorer-viewlet-tree-view .message .rendered-message {
+	width: 100%;
+}
+
+.monaco-workbench .tree-explorer-viewlet-tree-view .message .button-container {
+	width: 100%;
+	max-width: 300px;
+	margin: auto;
+}
+
+.monaco-workbench .tree-explorer-viewlet-tree-view .message .button-container:not(:last-child) {
+	padding-bottom: 8px;
+}
+
+.monaco-workbench .tree-explorer-viewlet-tree-view .message.hide {
+	display: none;
+}
+
+.monaco-workbench .tree-explorer-viewlet-tree-view .customview-tree {
+	height: 100%;
+}
+
+.monaco-workbench .tree-explorer-viewlet-tree-view .customview-tree.hide {
+	display: none;
+}
+
+.monaco-workbench .pane > .pane-body > .welcome-view {
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+}
+
+.monaco-workbench .pane > .pane-body:not(.welcome) > .welcome-view,
+.monaco-workbench .pane > .pane-body.welcome > :not(.welcome-view) {
+	display: none;
+}
+
+.monaco-workbench .pane > .pane-body .welcome-view-content {
+	display: flex;
+	flex-direction: column;
+	padding: 0 20px 1em 20px;
+	box-sizing: border-box;
+	align-items: center;
+}
+
+.monaco-workbench .pane > .pane-body .welcome-view-content > .button-container {
+	width: 100%;
+	max-width: 300px;
+}
+
+.monaco-workbench.monaco-enable-motion .pane > .pane-body .welcome-view-content > .button-container {
+	transition: 0.2s max-width ease-out;
+}
+
+.monaco-workbench .pane > .pane-body .welcome-view-content.wide > .button-container {
+	max-width: 100%;
+}
+
+.monaco-workbench .pane > .pane-body .welcome-view-content > .button-container > .monaco-button {
+	max-width: 300px;
+}
+
+.monaco-workbench .pane > .pane-body .tree-explorer-viewlet-tree-view > .message .button-container > .monaco-button span,
+.monaco-workbench .pane > .pane-body .tree-explorer-viewlet-tree-view > .message .button-container > .monaco-button span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.monaco-workbench .pane > .pane-body .welcome-view-content > p {
+	width: 100%;
+}
+
+.monaco-workbench .pane > .pane-body .welcome-view-content > * {
+	margin-block-start: 1em;
+	margin-block-end: 0;
+	margin-inline-start: 0px;
+	margin-inline-end: 0px;
+}
+
+.monaco-workbench .pane > .pane-body .welcome-view-content > p .codicon[class*='codicon-'] {
+	font-size: 13px;
+	line-height: 1.4em;
+	vertical-align: bottom;
+}
+
+.customview-tree .monaco-list-row .monaco-tl-contents.align-icon-with-twisty::before {
+	display: none;
+}
+
+.customview-tree .monaco-list-row .monaco-tl-contents:not(.align-icon-with-twisty)::before {
+	display: inline-block;
+}
+
+.customview-tree .monaco-list .monaco-list-row {
+	padding-right: 12px;
+	padding-left: 0px;
+}
+
+.customview-tree .monaco-list .monaco-list-row .custom-view-tree-node-item {
+	display: flex;
+	height: 22px;
+	line-height: 22px;
+	flex: 1;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	flex-wrap: nowrap;
+}
+
+.customview-tree .monaco-list .monaco-list-row.selected .custom-view-tree-node-item .custom-view-tree-node-item-checkbox {
+	background-color: var(--vscode-checkbox-selectBackground);
+	border: 1px solid var(--vscode-checkbox-selectBorder);
+}
+
+.customview-tree .monaco-list .monaco-list-row .custom-view-tree-node-item .custom-view-tree-node-item-checkbox {
+	width: 16px;
+	height: 16px;
+	margin: 3px 6px 3px 0px;
+	padding: 0px;
+	border: 1px solid var(--vscode-checkbox-border);
+	opacity: 1;
+	background-color: var(--vscode-checkbox-background);
+}
+
+.customview-tree .monaco-list .monaco-list-row .custom-view-tree-node-item .custom-view-tree-node-item-checkbox.codicon {
+	font-size: 13px;
+	line-height: 15px;
+}
+
+.customview-tree .monaco-list .monaco-list-row .custom-view-tree-node-item .monaco-inputbox {
+	line-height: normal;
+	flex: 1;
+}
+
+.customview-tree .monaco-list .monaco-list-row .custom-view-tree-node-item .custom-view-tree-node-item-resourceLabel {
+	flex: 1;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+.customview-tree .monaco-list .monaco-list-row .custom-view-tree-node-item .custom-view-tree-node-item-resourceLabel .monaco-highlighted-label .codicon {
+	position: relative;
+	top: 2px;
+}
+
+.customview-tree .monaco-list .monaco-list-row .custom-view-tree-node-item .monaco-icon-label-container::after {
+	content: '';
+	display: block;
+}
+
+.timeline-tree-view .monaco-list .monaco-list-row .custom-view-tree-node-item > .custom-view-tree-node-item-icon,
+.customview-tree .monaco-list .monaco-list-row .custom-view-tree-node-item > .custom-view-tree-node-item-resourceLabel > .custom-view-tree-node-item-icon {
+	background-size: 16px;
+	background-position: left center;
+	background-repeat: no-repeat;
+	padding-right: 6px;
+	width: 16px;
+	height: 22px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.customview-tree .monaco-list .monaco-list-row .custom-view-tree-node-item > .custom-view-tree-node-item-resourceLabel > .custom-view-tree-node-item-icon.disabled {
+	opacity: 0.6;
+}
+
+/* makes spinning icons square */
+.customview-tree .monaco-list .monaco-list-row .custom-view-tree-node-item > .custom-view-tree-node-item-resourceLabel > .custom-view-tree-node-item-icon.codicon.codicon-modifier-spin {
+	padding-left: 6px;
+	margin-left: -6px;
+}
+
+.customview-tree .monaco-list .monaco-list-row.selected .custom-view-tree-node-item > .custom-view-tree-node-item-resourceLabel > .custom-view-tree-node-item-icon.codicon {
+	color: currentColor !important;
+}
+
+.customview-tree .monaco-list .monaco-list-row .custom-view-tree-node-item .custom-view-tree-node-item-resourceLabel .monaco-icon-label-container > .monaco-icon-name-container {
+	flex: 1;
+}
+
+.customview-tree .monaco-list .monaco-list-row .custom-view-tree-node-item .custom-view-tree-node-item-resourceLabel::after {
+	padding-right: 0px;
+	margin-right: 4px;
+}
+
+.customview-tree .monaco-list .monaco-list-row .custom-view-tree-node-item .actions {
+	display: none;
+}
+
+.customview-tree .monaco-list .monaco-list-row .custom-view-tree-node-item .actions .action-label {
+	padding: 2px;
+}
+
+.customview-tree .monaco-list .monaco-list-row:hover .custom-view-tree-node-item .actions,
+.customview-tree .monaco-list .monaco-list-row.selected .custom-view-tree-node-item .actions,
+.customview-tree .monaco-list .monaco-list-row.focused .custom-view-tree-node-item .actions {
+	display: block;
+}
+
+/* When horizontal scrolling is enabled, shift actions back to the viewport's right edge */
+.customview-tree .monaco-list.horizontal-scrolling .monaco-list-row:has(.actions .action-item):hover .custom-view-tree-node-item .actions,
+
+.customview-tree .monaco-list.horizontal-scrolling .monaco-list-row:has(.actions .action-item).selected .custom-view-tree-node-item .actions,
+
+.customview-tree .monaco-list.horizontal-scrolling .monaco-list-row:has(.actions .action-item).focused .custom-view-tree-node-item .actions {
+	position: relative;
+	right: var(--list-scroll-right-offset, 0px);
+	background-color: var(--vscode-list-hoverBackground);
+	padding-left: 4px;
+}
+
+.customview-tree .monaco-list.horizontal-scrolling .monaco-list-row:has(.monaco-icon-label[class*="monaco-decoration-"]) .actions {
+	right: max(calc(var(--list-scroll-right-offset, 0px) - 17px),
+			0px) !important;
+}
+
+.customview-tree .monaco-list.horizontal-scrolling:focus .monaco-list-row.selected .custom-view-tree-node-item .actions {
+	background-color: var(--vscode-list-activeSelectionBackground);
+}
+
+.customview-tree .monaco-list.horizontal-scrolling:not(:focus) .monaco-list-row.selected .custom-view-tree-node-item .actions {
+	background-color: var(--vscode-list-inactiveSelectionBackground);
+}
+
+.customview-tree .monaco-list.horizontal-scrolling .monaco-list-row.focused:not(.selected) .custom-view-tree-node-item .actions {
+	background-color: var(--vscode-list-focusBackground);
+}
+
+/* filter view pane */
+
+.monaco-workbench .auxiliarybar.pane-composite-part > .title.has-composite-bar > .title-actions .monaco-action-bar .action-item.viewpane-filter-container {
+	max-width: inherit;
+}
+
+.viewpane-filter-container {
+	cursor: default;
+	display: flex;
+}
+
+.viewpane-filter-container.grow {
+	flex: 1;
+}
+
+.viewpane-filter-container > .viewpane-filter {
+	display: flex;
+	align-items: center;
+	flex: 1;
+	position: relative;
+}
+
+.viewpane-filter-container > .viewpane-filter .monaco-inputbox {
+	height: 24px;
+	font-size: 12px;
+	flex: 1;
+}
+
+.pane-header .viewpane-filter-container > .viewpane-filter .monaco-inputbox .monaco-inputbox {
+	height: 20px;
+	line-height: 18px;
+}
+
+.monaco-workbench.vs .viewpane-filter-container > .viewpane-filter .monaco-inputbox {
+	height: 25px;
+}
+
+.viewpane-filter-container > .viewpane-filter > .viewpane-filter-controls {
+	position: absolute;
+	top: 0px;
+	bottom: 0;
+	right: 0px;
+	display: flex;
+	align-items: center;
+}
+
+.viewpane-filter-container > .viewpane-filter > .viewpane-filter-controls > .viewpane-filter-badge {
+	margin: 4px 2px 4px 0px;
+	padding: 0px 8px;
+	border-radius: 2px;
+}
+
+.viewpane-filter > .viewpane-filter-controls > .viewpane-filter-badge.hidden,
+.viewpane-filter.small > .viewpane-filter-controls > .viewpane-filter-badge {
+	display: none;
+}
+
+.panel > .title .monaco-action-bar .action-item.viewpane-filter-container {
+	max-width: 200px;
+	min-width: 150px;
+	margin-right: 10px;
+}
+
+.panel > .title .monaco-action-bar .action-item.viewpane-filter-container:has(.monaco-inputbox .input:focus, .viewpane-filter-controls :focus) {
+	max-width: 400px;
+}
+
+.pane-body .viewpane-filter-container:not(:empty) {
+	flex: 1;
+	margin: 10px 20px;
+	height: initial;
+}
+
+.pane-body .viewpane-filter-container > .viewpane-filter > .viewpane-filter-controls .monaco-action-bar .action-item {
+	margin-right: 4px;
+}
+
+.viewpane-filter > .viewpane-filter-controls .monaco-action-bar .action-label {
+	padding: 2px;
+}
+
+.viewpane-filter > .viewpane-filter-controls .monaco-action-bar .monaco-dropdown .action-label.codicon.codicon-filter.checked {
+	color: var(--vscode-inputOption-activeForeground);
+	background-color: var(--vscode-inputOption-activeBackground);
+	border: 1px solid var(--vscode-inputOption-activeBorder);
+	padding: 1px;
+}
+
+/* ==================== 来源：base/paneview.css ==================== */
+.monaco-pane-view {
+	width: 100%;
+	height: 100%;
+	/* KEEP IN SYNC WITH: paneview.ts DEFAULT_PANE_HEADER_SIZE */
+	--pane-header-size: 22px;
+}
+
+.monaco-pane-view .pane {
+	overflow: hidden;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.monaco-pane-view .pane.horizontal:not(.expanded) {
+	flex-direction: row;
+}
+
+.monaco-pane-view .pane > .pane-header {
+	height: var(--pane-header-size);
+	line-height: var(--pane-header-size);
+	font-size: 11px;
+	font-weight: bold;
+	overflow: hidden;
+	display: flex;
+	cursor: pointer;
+	align-items: center;
+	box-sizing: border-box;
+}
+
+.monaco-pane-view .pane > .pane-header.not-collapsible {
+	cursor: default;
+}
+
+.monaco-pane-view .pane > .pane-header > .title {
+	text-transform: uppercase;
+}
+
+.monaco-pane-view .pane.horizontal:not(.expanded) > .pane-header {
+	flex-direction: column;
+	height: 100%;
+	width: var(--pane-header-size);
+}
+
+.monaco-pane-view .pane > .pane-header > .codicon:first-of-type {
+	margin: 0 2px;
+}
+
+.monaco-pane-view .pane > .pane-header.expanded > .codicon:first-of-type {
+	transform: translateY(1px);
+}
+
+.monaco-pane-view .pane.horizontal:not(.expanded) > .pane-header > .codicon:first-of-type {
+	margin: 2px;
+}
+
+/* TODO: actions should be part of the pane, but they aren't yet */
+.monaco-pane-view .pane > .pane-header > .actions {
+	display: none;
+	margin-left: auto;
+	margin-right: 8px;
+}
+
+.monaco-pane-view .pane > .pane-header > .actions .action-item {
+	margin-right: 4px;
+}
+
+.monaco-pane-view .pane > .pane-header > .actions .action-label {
+	padding: 2px;
+}
+
+/* TODO: actions should be part of the pane, but they aren't yet */
+.monaco-pane-view .pane:hover > .pane-header.expanded > .actions,
+.monaco-pane-view .pane:focus-within > .pane-header.expanded > .actions,
+.monaco-pane-view .pane > .pane-header.actions-always-visible.expanded > .actions,
+.monaco-pane-view .pane > .pane-header.focused.expanded > .actions {
+	display: initial;
+}
+
+.monaco-pane-view .pane > .pane-header .monaco-action-bar .action-item.select-container {
+	cursor: default;
+}
+
+.monaco-pane-view .pane > .pane-header .action-item .monaco-select-box {
+	cursor: pointer;
+	min-width: 110px;
+	min-height: 18px;
+	padding: 2px 23px 2px 8px;
+}
+
+.linux .monaco-pane-view .pane > .pane-header .action-item .monaco-select-box,
+.windows .monaco-pane-view .pane > .pane-header .action-item .monaco-select-box {
+	padding: 0px 23px 0px 8px;
+}
+
+/* Bold font style does not go well with CJK fonts */
+.monaco-pane-view:lang(zh-Hans) .pane > .pane-header,
+.monaco-pane-view:lang(zh-Hant) .pane > .pane-header,
+.monaco-pane-view:lang(ja) .pane > .pane-header,
+.monaco-pane-view:lang(ko) .pane > .pane-header {
+	font-weight: normal;
+}
+
+.monaco-pane-view .pane > .pane-header.hidden {
+	display: none;
+}
+
+.monaco-pane-view .pane > .pane-body {
+	overflow: hidden;
+	flex: 1;
+}
+
+/* Animation */
+
+.monaco-pane-view.animated .split-view-view {
+	transition-duration: 0.15s;
+	transition-timing-function: ease-out;
+}
+
+.monaco-reduce-motion .monaco-pane-view .split-view-view {
+	transition-duration: 0s !important;
+}
+
+.monaco-pane-view.animated.vertical .split-view-view {
+	transition-property: height;
+}
+
+.monaco-pane-view.animated.horizontal .split-view-view {
+	transition-property: width;
+}
+
+#monaco-pane-drop-overlay {
+	position: absolute;
+	z-index: 10000;
+	width: 100%;
+	height: 100%;
+	left: 0;
+	box-sizing: border-box;
+}
+
+#monaco-pane-drop-overlay > .pane-overlay-indicator {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	min-height: 22px;
+	min-width: 19px;
+
+	pointer-events: none; /* very important to not take events away from the parent */
+	transition: opacity 150ms ease-out;
+}
+
+#monaco-pane-drop-overlay > .pane-overlay-indicator.overlay-move-transition {
+	transition: top 70ms ease-out, left 70ms ease-out, width 70ms ease-out, height 70ms ease-out, opacity 150ms ease-out;
+}
+
+/* ==================== 来源：base/list.css ==================== */
+.monaco-list {
+	position: relative;
+	height: 100%;
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.monaco-list.mouse-support {
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.monaco-list > .monaco-scrollable-element {
+	height: 100%;
+}
+
+.monaco-list-rows {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+.monaco-list.horizontal-scrolling .monaco-list-rows {
+	width: auto;
+	min-width: 100%;
+}
+
+.monaco-list-row {
+	position: absolute;
+	box-sizing: border-box;
+	overflow: hidden;
+	width: 100%;
+}
+
+.monaco-list.mouse-support .monaco-list-row {
+	cursor: pointer;
+	touch-action: none;
+}
+
+/* Make sure the scrollbar renders above overlays (sticky scroll) */
+.monaco-list .monaco-scrollable-element > .scrollbar.vertical,
+.monaco-pane-view > .monaco-split-view2.vertical > .monaco-scrollable-element > .scrollbar.vertical {
+	z-index: 14;
+}
+
+/* for OS X ballistic scrolling */
+.monaco-list-row.scrolling {
+	display: none !important;
+}
+
+/* Focus */
+.monaco-list.element-focused,
+.monaco-list.selection-single,
+.monaco-list.selection-multiple {
+	outline: 0 !important;
+}
+
+/* Filter */
+
+.monaco-list-type-filter-message {
+	position: absolute;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	top: 0;
+	left: 0;
+	padding: 40px 1em 1em 1em;
+	text-align: center;
+	white-space: normal;
+	opacity: 0.7;
+	pointer-events: none;
+}
+
+.monaco-list-type-filter-message:empty {
+	display: none;
+}
+
+/* ==================== 来源：base/countBadge.css ==================== */
+.monaco-count-badge {
+	padding: 3px 5px;
+	border-radius: 11px;
+	font-size: 11px;
+	min-width: 18px;
+	min-height: 18px;
+	line-height: 11px;
+	font-weight: normal;
+	text-align: center;
+	display: inline-block;
+	box-sizing: border-box;
+}
+
+.monaco-count-badge.long {
+	padding: 2px 3px;
+	border-radius: 2px;
+	min-height: auto;
+	line-height: normal;
+}
+
+/* ==================== 来源：style-override/paneHeaders.css ==================== */
+/*
+ * Style-override module: "Pane Headers".
+ *
+ * Restyles view pane (sidebar / panel section) headers:
+ *   - replaces the full-width separator lines with shorter, inset ones,
+ *   - rounds the header corners, and
+ *   - adds a background tint on hover.
+ *
+ * The pane border (`border-top`) and the pane's left border are applied as
+ * inline styles by the PaneView (src/vs/base/browser/ui/splitview/paneview.ts),
+ * so the resets below must use `!important` to win over those inline values.
+ *
+ * All rules are gated behind the `.style-override` class, which the
+ * StyleOverridesContribution toggles onto the workbench container(s) when the
+ * `workbench.experimental.modernUI` (Modern UI Update) setting is enabled.
+ * Without that class these rules never apply.
+ */
+
+/*
+ * Remove the full-width separator lines / borders (set inline by the PaneView)
+ * so we can redraw them inset below.
+ */
+.style-override .monaco-pane-view .pane > .pane-header,
+.style-override .monaco-pane-view .pane {
+	border: none !important;
+}
+
+/*
+ * Redraw the section separator as a shorter, inset line at the top of each
+ * header (the header is already `position: relative`). It uses the same section
+ * header border color the PaneView would, falling back across sidebar / panel
+ * tokens so it is visible in both locations.
+ */
+.style-override .monaco-pane-view .pane > .pane-header::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: var(--vscode-spacing-size40);
+	right: var(--vscode-spacing-size40);
+	height: var(--vscode-strokeThickness);
+	pointer-events: none;
+	background-color: var(--vscode-sideBarSectionHeader-border, var(--vscode-panelSectionHeader-border, var(--vscode-panel-border)));
+}
+
+/* The first section in a pane has no separator above it. */
+.style-override .monaco-pane-view .split-view-view:first-of-type > .pane > .pane-header::before {
+	display: none;
+}
+
+.style-override .monaco-pane-view .pane,
+.style-override.floating-panels .part.sidebar,
+.style-override.floating-panels .part.auxiliarybar {
+	background-color: var(--vscode-sideBar-background, var(--vscode-panel-background)) !important;
+}
+
+/* Round the header corners and let the header match its surface at rest so it
+ * reads as part of the panel / side bar body rather than a tinted strip. The
+ * inline header background from the PaneView is overridden here; the hover tint
+ * below still wins via its higher specificity. */
+.style-override .monaco-pane-view .pane > .pane-header {
+	border-radius: var(--vscode-cornerRadius-small);
+	background-color: var(--vscode-sideBar-background, var(--vscode-panel-background)) !important;
+}
+
+/*
+ * Add vertical breathing room to the headers. Keep this value in sync with
+ * PANE_HEADER_OVERRIDE_SIZE so CSS presentation and split-view layout agree.
+ */
+.style-override .monaco-pane-view {
+	--pane-header-size: 28px;
+}
+
+/* Tint the header background on hover (overrides the inline header background). */
+.style-override .monaco-pane-view .pane > .pane-header:hover {
+	background-color: var(--vscode-list-hoverBackground) !important;
+}
+
+/*
+ * Remove the focus outline when the header is focused by pointer (click). The
+ * outline comes from the global `.monaco-workbench [tabindex="0"]:focus` rule.
+ * `:not(:focus-visible)` keeps the visible focus ring for keyboard users.
+ */
+.style-override .monaco-pane-view .pane > .pane-header:focus:not(:focus-visible) {
+	outline: none !important;
+}
+
+/*
+ * The global focus rule uses `outline-offset: -1px`, which puts the ring's top
+ * stroke right on the 1px section separator so it looks clipped. Negate the
+ * smallest spacing token so the keyboard focus ring clears the separator.
+ */
+.style-override .monaco-pane-view .pane > .pane-header:focus {
+	outline-offset: calc(var(--vscode-spacing-size20) * -1);
+}
+
+.style-override.monaco-workbench .part > .title > .title-actions .start-debug-action-item {
+	min-width: 36px;
+}
+

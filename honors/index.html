@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-here="honors/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>荣誉 · Mxster</title>
+<meta name="description" content="竞赛、奖学金与校园表彰。按年份排列。">
+<meta name="theme-color" content="#181818">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/vsc/css/tokens/tokens.css">
+<link rel="stylesheet" href="../assets/vsc/css/tokens/colors.css">
+<link rel="stylesheet" href="../assets/vsc/codicon/codicon.css">
+<link rel="stylesheet" href="../assets/vsc/sub.css">
+<style>
+.year-row{
+  display:grid;grid-template-columns:96px minmax(0,1fr);gap:clamp(16px,3vw,36px);
+  padding-bottom:clamp(38px,5vh,56px);
+}
+.year-row .y{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--amber);opacity:.7;
+  padding-top:4px;position:sticky;top:110px;align-self:start;
+}
+.year-row .y small{display:block;margin-top:6px;font-size:9.5px;color:var(--ink-3);opacity:.7;letter-spacing:.12em}
+.year-rows{border-top:1px solid var(--line)}
+.hon{
+  --g:0;
+  display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:14px;align-items:baseline;
+  padding:14px 2px;border-bottom:1px solid var(--line);
+  color:rgb(calc(118 + var(--g) * 122) calc(112 + var(--g) * 120) calc(102 + var(--g) * 116));
+  font-size:13.5px;line-height:1.75;
+}
+.hon .s{
+  position:relative;top:-1px;width:4px;height:4px;border-radius:50%;justify-self:center;
+  background:rgb(calc(64 + var(--g) * 190) calc(58 + var(--g) * 180) calc(50 + var(--g) * 160));
+  box-shadow:0 0 calc(var(--g) * 10px) rgba(255,220,170,calc(var(--g) * .85));
+}
+.hon .s::before,.hon .s::after{
+  content:"";position:absolute;left:50%;top:50%;pointer-events:none;
+  transform:translate(-50%,-50%) scaleX(var(--g));
+  background:linear-gradient(90deg,transparent,rgba(255,238,208,.95),transparent);
+}
+.hon .s::before{width:22px;height:1px}
+.hon .s::after{width:1px;height:14px;transform:translate(-50%,-50%) scaleY(var(--g));background:linear-gradient(180deg,transparent,rgba(255,238,208,.9),transparent)}
+.hon .k{
+  font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink-3);
+  border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap;
+}
+.hon.gold{border-bottom-color:rgba(255,217,164,.22)}
+.hon.gold em{font-style:normal;color:rgba(255,214,160,.85)}
+@media(max-width:820px){
+  .year-row{grid-template-columns:1fr}
+  .year-row .y{position:static;padding:0 0 12px}
+  .year-row .y small{display:inline;margin-left:10px}
+  .hon{grid-template-columns:18px minmax(0,1fr);gap:10px}
+  .hon .k{display:none}
+}
+.tally{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  margin-bottom:clamp(40px,6vh,64px);padding-bottom:clamp(28px,4vh,40px);border-bottom:1px solid var(--line);
+}
+.tally div b{display:block;font-family:var(--serif);font-size:clamp(26px,3.4vw,40px);font-weight:500;line-height:1;color:var(--ink)}
+.tally div span{display:block;margin-top:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--ink-3)}
+@media(max-width:680px){.tally{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body class="monaco-workbench vs-dark">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site"></header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="crumb" aria-label="位置">
+        <a href="../">首页</a><span class="sep">/</span><span>荣誉</span>
+      </nav>
+      <h1>刻在金属上的<em>Honours · Complete List</em></h1>
+      <p class="lede">奖状是刻在金属上的，反光很强，读起来却不如一段代码直接。这里按年份列全，不按含金量排。</p>
+    </div>
+
+    <div class="tally">
+      <div><b>23</b><span>TOTAL</span></div>
+      <div><b>15</b><span>竞赛</span></div>
+      <div><b>03</b><span>学业 · 奖学金</span></div>
+      <div><b>05</b><span>校园表彰</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="year-row">
+      <div class="y">2026 <small>17 ITEMS</small></div>
+      <div class="year-rows">
+
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>传智杯 B 组 · 江西赛区一等奖（省内第 1 名）</span><span class="k">COMPETE</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>第十七届蓝桥杯 C/C++ 程序设计大学 B 组 · 全国总决赛一等奖、江西赛区一等奖</span><span class="k">COMPETE</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>ICPC 亚洲区预赛（武汉）· 铜奖</span><span class="k">COMPETE</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>ICPC 中国沈阳全国邀请赛 · 团队银奖</span><span class="k">COMPETE</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>ICPC 中国陕西全国邀请赛（西安）· 铜奖</span><span class="k">COMPETE</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>中国大学生程序设计竞赛（CCPC）全国邀请赛（秦皇岛）· 团队银奖</span><span class="k">COMPETE</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>中国—东盟国际大学生程序设计大赛（桂林）· 团队银奖</span><span class="k">COMPETE</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>团体程序设计天梯赛（GPLT）华山论剑组 · 全国总决赛团队二等奖、江西省团队一等奖；个人全国三等奖</span><span class="k">COMPETE</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>中国机器人及人工智能大赛江西赛区 · 机器人应用赛（智慧零售）团队三等奖</span><span class="k">COMPETE</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>第 22 届百度之星程序设计大赛 · 初赛银奖</span><span class="k">COMPETE</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>牛客寒假算法集训营 · 二等奖</span><span class="k">COMPETE</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>牛客暑期多校训练营 · 三等奖</span><span class="k">COMPETE</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>2025—2026 学年「东亿」奖学金</span><span class="k">ACADEMIC</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>2025—2026 学年「余来文」奖学金（竞赛）</span><span class="k">ACADEMIC</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>2025—2026 学年优秀学生、学业之星</span><span class="k">ACADEMIC</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>2026 年文艺活动 · 优秀个人</span><span class="k">ACTIVITY</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>2025—2026 学年优秀团学工作者 · 竞赛协会优秀成员</span><span class="k">ACTIVITY</span></div>
+      </div>
+    </div>
+
+    <div class="year-row">
+      <div class="y">2025 <small>06 ITEMS</small></div>
+      <div class="year-rows">
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>第三届东华理工大学程序设计竞赛（ECPC）· 铜奖</span><span class="k">COMPETE</span></div>
+        <div class="hon gold" data-light data-radius="150"><span class="s"></span><span><em>程序设计竞赛新生选拔赛 · 一等奖（第 1 名）</em></span><span class="k">COMPETE</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>全国高校秋季「听力随身练」大学英语听力学习大赛 · 一等奖</span><span class="k">COMPETE</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>迎新晚会 · 优秀演职人员</span><span class="k">ACTIVITY</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>元旦暨迎新文艺晚会 · 优秀演员</span><span class="k">ACTIVITY</span></div>
+        <div class="hon" data-light data-radius="150"><span class="s"></span><span>校歌合唱大赛 · 三等奖（班级集体）</span><span class="k">ACTIVITY</span></div>
+      </div>
+    </div>
+
+    <div class="note-block">
+      <p><b>关于这份清单。</b>年份按比赛举办的时间标，跨学年的奖学金记在学年结束的那一年。团队奖项标了「团队」，其余为个人。有若干证书的原件在箱子底下，数字以证书为准。</p>
+      <p style="margin-top:16px;font-family:var(--mono);font-size:10px;letter-spacing:.16em">LAST UPDATED · 2026.11</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot"></footer>
+<script src="../assets/vsc/sub.js"></script>
+</body>
+</html>

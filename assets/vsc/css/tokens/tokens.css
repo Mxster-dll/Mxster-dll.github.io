@@ -1,0 +1,45 @@
+/* ============================================================
+ * tokens.css — 由脚本从 VS Code 1.133.0 baseSizes.ts 自动生成
+ * 来源：src/vs/platform/theme/common/sizes/baseSizes.ts
+ * 数值 100% 取自源码 registerSize(...) 调用，行号见每行注释。
+ * spacing 阶梯：sizeXX = XX/10 px（size40 = 4px）。
+ * ============================================================ */
+
+.monaco-workbench {
+	--vscode-bodyFontSize: 13px;	/* baseSizes.ts:12 */
+	--vscode-bodyFontSize-small: 12px;	/* baseSizes.ts:18 */
+	--vscode-bodyFontSize-xSmall: 11px;	/* baseSizes.ts:24 */
+	--vscode-fontSize-heading1: 26px;	/* baseSizes.ts:36 */
+	--vscode-fontSize-heading2: 18px;	/* baseSizes.ts:40 */
+	--vscode-fontSize-heading3: 13px;	/* baseSizes.ts:44 */
+	--vscode-fontSize-body1: 13px;	/* baseSizes.ts:48 */
+	--vscode-fontSize-body2: 11px;	/* baseSizes.ts:52 */
+	--vscode-fontSize-label1: 12px;	/* baseSizes.ts:56 */
+	--vscode-fontSize-label2: 11px;	/* baseSizes.ts:60 */
+	--vscode-fontSize-label3: 10px;	/* baseSizes.ts:64 */
+	--vscode-fontWeight-regular: 400;	/* baseSizes.ts:73 */
+	--vscode-fontWeight-semiBold: 600;	/* baseSizes.ts:77 */
+	--vscode-codiconFontSize: 16px;	/* baseSizes.ts:81 */
+	--vscode-codiconFontSize-compact: 12px;	/* baseSizes.ts:85 */
+	--vscode-cornerRadius-medium: 6px;	/* baseSizes.ts:91 */
+	--vscode-cornerRadius-xSmall: 2px;	/* baseSizes.ts:95 */
+	--vscode-cornerRadius-small: 4px;	/* baseSizes.ts:99 */
+	--vscode-cornerRadius-large: 8px;	/* baseSizes.ts:103 */
+	--vscode-cornerRadius-xLarge: 12px;	/* baseSizes.ts:107 */
+	--vscode-cornerRadius-circle: 9999px;	/* baseSizes.ts:111 */
+	--vscode-strokeThickness: 1px;	/* baseSizes.ts:117 */
+	--vscode-spacing-sizeNone: 0px;	/* baseSizes.ts:127 */
+	--vscode-spacing-size20: 2px;	/* baseSizes.ts:131 */
+	--vscode-spacing-size40: 4px;	/* baseSizes.ts:135 */
+	--vscode-spacing-size60: 6px;	/* baseSizes.ts:139 */
+	--vscode-spacing-size80: 8px;	/* baseSizes.ts:143 */
+	--vscode-spacing-size100: 10px;	/* baseSizes.ts:147 */
+	--vscode-spacing-size120: 12px;	/* baseSizes.ts:151 */
+	--vscode-spacing-size160: 16px;	/* baseSizes.ts:155 */
+	--vscode-spacing-size200: 20px;	/* baseSizes.ts:159 */
+	--vscode-spacing-size240: 24px;	/* baseSizes.ts:163 */
+	--vscode-spacing-size280: 28px;	/* baseSizes.ts:167 */
+	--vscode-spacing-size320: 32px;	/* baseSizes.ts:171 */
+	--vscode-spacing-size360: 36px;	/* baseSizes.ts:175 */
+	--vscode-spacing-size400: 40px;	/* baseSizes.ts:179 */
+}
